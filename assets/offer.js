@@ -1221,8 +1221,7 @@
       submitBtn = text("button", "btn btn-primary offer-submit", t.submit);
       submitBtn.type = "submit";
       var options = [["free_month", t.choiceMonth, t.choiceMonthNote], ["lifetime47", t.choiceLifetime, t.choiceLifetimeNote]];
-      // App Store sale until 30 Nov 2026: Lifetime already costs about the code price there for everyone, so say so.
-      var saleOn = Date.now() < Date.UTC(2026, 11, 1, 8) && options.some(function (o) { return o[0] === "lifetime47"; });
+      var saleOn = false;
       var fine = text("p", "offer-fine", t.fine + (saleOn && t.saleNote ? (/[。！？]$/.test(t.fine) ? "" : " ") + t.saleNote : ""));
 
       // The visitor picks one gift; an address only ever gets one code (the server keeps the first).
