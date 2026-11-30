@@ -79,6 +79,11 @@ export function offerForBatch(batchId) {
   return String(batchId || "").startsWith(LIFETIME_BATCH_PREFIX) ? "lifetime47" : "free_month";
 }
 
+// New requests always get the free month (30 Nov 2026); "lifetime47" stays only for batches already made.
+export function requestedOffer() {
+  return "free_month";
+}
+
 export function normalizeOffer(value) {
   return value === "lifetime47" ? "lifetime47" : "free_month";
 }

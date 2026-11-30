@@ -135,7 +135,7 @@ export async function GET(request) {
   const pending = (await pendingBatches()).map((batch) => offerForBatch(batch.id));
   const createdBatches = [];
   // Keep both gifts stocked; each top-up batch expires after about 170 days (Apple's limit is 6 months).
-  for (const offer of ["free_month", "lifetime47"]) {
+  for (const offer of ["free_month"]) {
     if (unused[offer] >= threshold || pending.includes(offer)) continue;
     const quantity = Math.min(25000, Math.max(500, Number(process.env.OFFER_CODE_BATCH_SIZE || 500)));
     const batch = await createOfferBatch(offer, { quantity });

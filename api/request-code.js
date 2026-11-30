@@ -6,7 +6,7 @@ import {
   markDeliveryFailed,
   markDeliverySent,
 } from "./_lib/database.js";
-import { normalizeOffer, offerForBatch } from "./_lib/apple-offers.js";
+import { offerForBatch, requestedOffer } from "./_lib/apple-offers.js";
 import { sendCodeEmail } from "./_lib/brevo.js";
 import {
   canonicalEmail,
@@ -150,7 +150,7 @@ export async function POST(request) {
     marketingRequested: true,
     consentVersion: CONSENT_VERSION,
     // The gift the visitor picked; an address that already has a code keeps that code.
-    offer: normalizeOffer(body.offer),
+    offer: requestedOffer(),
   });
   if (assigned?.outcome === "already_claimed") {
     return failure(
