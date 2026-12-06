@@ -87,6 +87,18 @@ export async function GET(request) {
     const total = rows.reduce((sum, row) => sum + row.people, 0);
     return json({ ok: true, total, rows });
   }
+  if (step === "waitlist-purge") {
+    // Privacy page promise: a waiting-list entry is deleted once its release email went out.
+    // preview = counts only; delete only with confirm=delete-notified. Rows still waiting stay.
+    const params = new URL(request.url).searchParams;
+    const [{ count, news }] = await sql`
+      select count(*)::int as count, count(*) filter (where news_opt_in and news_subscribed_at is null)::int as news
+      from platform_waitlist where (not wants_windows or notified_windows_at is not null) and (not wants_android or notified_android_at is not null)`;
+    if (params.get("confirm") !== "delete-notified") return json({ ok: true, wouldDelete: count, newsNotYetSubscribed: news });
+    const deleted = await sql`delete from platform_waitlist where (not wants_windows or notified_windows_at is not null) and (not wants_android or notified_android_at is not null) returning id`;
+    const [{ left }] = await sql`select count(*)::int as left from platform_waitlist`;
+    return json({ ok: true, deleted: deleted.length, left });
+  }
   if (step === "waitlist-release") {
     // The one "it's out" email. preview = what each person would get (no addresses);
     // send (only with confirm=send-to-waitlist) = send it and mark the row, so a re-run skips them.
