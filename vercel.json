@@ -22,6 +22,11 @@
       "source": "/smartwake",
       "destination": "https://velvetalarm.com/support",
       "permanent": true
+    },
+    {
+      "source": "/filepilot",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [
