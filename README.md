@@ -29,7 +29,7 @@ Plain HTML + CSS + a few lines of vanilla JS. No build step, no frameworks, no e
 | `/support` | `support.html` | Setup, pairing troubleshooting, plans, contact |
 | `/download` | `download.html` | Mac companion download handoff page with GitHub and direct .dmg actions |
 | `/app` | `app.html` | Where the download area's QR code leads: iPhone/iPad to the App Store, Android to Google Play (with QR tracking), both badges otherwise. `noindex` |
-| `/smartwake` | `smartwake.html` | Product page: Smart Wake (iPhone + Apple Watch alarm, unreleased). `#privacy` / `#support` anchors double as its App Store privacy & support URLs |
+| `/smartwake` | none (`vercel.json` redirect) | Old Smart Wake page: a permanent redirect to https://velvetalarm.com/support (the app is Velvet Alarm now) |
 | `/filepilot` | `filepilot.html` | Product page: FilePilot (Explorer-style file manager for macOS, unreleased, direct download). `#privacy` / `#support` anchors serve as its privacy & support URLs |
 | — | `assets/site.css` | Shared design system (glass chrome, accent gradient, light/dark, reduced-motion/transparency fallbacks) |
 | — | `assets/site.js` | Audience-choice memory for `/start` (no tracking, localStorage only), newsletter opt-in UI, donate-button seam |
@@ -199,7 +199,7 @@ The shared site script loads Vercel Web Analytics from `/_vercel/insights/script
 
 `vercel.json` sends the same browser security headers as controlmypc.app on every page (no framing, no type
 sniffing, and a Content-Security-Policy). Scripts run only from this site's files, Cloudflare Turnstile and PostHog;
-the few inline scripts (`pair.html`, `app.html`, `get-iphone.html`, `smartwake.html`) are allowed by their hash. After
+the few inline scripts (`pair.html`, `app.html`, `get-iphone.html`) are allowed by their hash. After
 adding or editing an inline script, or loading anything from a new outside address, run `npm test`: it prints the
 hash to add to `script-src` in `vercel.json`. Without it the browser silently refuses to run the script.
 

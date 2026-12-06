@@ -91,21 +91,21 @@
   var dlCtas = document.querySelectorAll("[data-dl-cta]");
   // Hand-off copy in the page's language (pages set <html lang>).
   var DL_COPY = {
-    en: ["Send it to your Mac", "Copy link for your Mac", "Link copied — open it on your Mac", "You're on your iPhone — AirDrop or message this link to yourself, then open it on your Mac to download.", "Copy the link, then open it on your Mac to download the free app."],
+    en: ["Send it to your Mac", "Copy link for your Mac", "Link copied. Open it on your Mac", "You're on your iPhone. AirDrop or message this link to yourself, then open it on your Mac to download.", "Copy the link, then open it on your Mac to download the free app."],
     de: ["An deinen Mac senden", "Link für deinen Mac kopieren", "Link kopiert – öffne ihn auf deinem Mac", "Du bist auf deinem iPhone – schick dir diesen Link per AirDrop oder Nachricht und öffne ihn dann auf deinem Mac, um die App zu laden.", "Kopiere den Link und öffne ihn auf deinem Mac, um die kostenlose App zu laden."],
-    fr: ["Envoyer à votre Mac", "Copier le lien pour votre Mac", "Lien copié — ouvrez-le sur votre Mac", "Vous êtes sur votre iPhone — envoyez-vous ce lien par AirDrop ou message, puis ouvrez-le sur votre Mac pour télécharger l’app.", "Copiez le lien, puis ouvrez-le sur votre Mac pour télécharger l’app gratuite."],
-    it: ["Invialo al tuo Mac", "Copia il link per il tuo Mac", "Link copiato — aprilo sul tuo Mac", "Sei su iPhone — inviati questo link con AirDrop o in un messaggio, poi aprilo sul Mac per scaricare l’app.", "Copia il link, poi aprilo sul Mac per scaricare l’app gratuita."],
+    fr: ["Envoyer à votre Mac", "Copier le lien pour votre Mac", "Lien copié. Ouvrez-le sur votre Mac", "Vous êtes sur votre iPhone. Envoyez-vous ce lien par AirDrop ou message, puis ouvrez-le sur votre Mac pour télécharger l’app.", "Copiez le lien, puis ouvrez-le sur votre Mac pour télécharger l’app gratuite."],
+    it: ["Invialo al tuo Mac", "Copia il link per il tuo Mac", "Link copiato. Aprilo sul tuo Mac", "Sei su iPhone. Inviati questo link con AirDrop o in un messaggio, poi aprilo sul Mac per scaricare l’app.", "Copia il link, poi aprilo sul Mac per scaricare l’app gratuita."],
     es: ["Envíalo a tu Mac", "Copiar enlace para tu Mac", "Enlace copiado: ábrelo en tu Mac", "Estás en tu iPhone: envíate este enlace por AirDrop o mensaje y ábrelo en tu Mac para descargar la app.", "Copia el enlace y ábrelo en tu Mac para descargar la app gratuita."],
-    pt: ["Envie para seu Mac", "Copiar link para seu Mac", "Link copiado — abra no seu Mac", "Você está no iPhone — envie este link para você por AirDrop ou mensagem e abra no seu Mac para baixar o app.", "Copie o link e abra no seu Mac para baixar o app gratuito."],
-    nl: ["Stuur naar je Mac", "Kopieer link voor je Mac", "Link gekopieerd — open hem op je Mac", "Je zit op je iPhone — stuur jezelf deze link via AirDrop of een bericht en open hem op je Mac om te downloaden.", "Kopieer de link en open hem op je Mac om de gratis app te downloaden."],
+    pt: ["Envie para seu Mac", "Copiar link para seu Mac", "Link copiado. Abra no seu Mac", "Você está no iPhone. Envie este link para você por AirDrop ou mensagem e abra no seu Mac para baixar o app.", "Copie o link e abra no seu Mac para baixar o app gratuito."],
+    nl: ["Stuur naar je Mac", "Kopieer link voor je Mac", "Link gekopieerd. Open hem op je Mac", "Je zit op je iPhone. Stuur jezelf deze link via AirDrop of een bericht en open hem op je Mac om te downloaden.", "Kopieer de link en open hem op je Mac om de gratis app te downloaden."],
     ja: ["Macに送る", "Mac用のリンクをコピー", "リンクをコピーしました。Macで開いてください", "iPhoneで表示しています。AirDropやメッセージでこのリンクを自分に送り、Macで開いてダウンロードしてください。", "リンクをコピーしてMacで開くと、無料アプリをダウンロードできます。"],
-    zh: ["发送到你的 Mac", "复制 Mac 下载链接", "链接已复制——请在 Mac 上打开", "你正在使用 iPhone——通过隔空投送或信息把此链接发给自己，然后在 Mac 上打开以下载。", "复制链接，然后在 Mac 上打开以下载免费 App。"],
+    zh: ["发送到你的 Mac", "复制 Mac 下载链接", "链接已复制，请在 Mac 上打开", "你正在使用 iPhone。通过隔空投送或信息把此链接发给自己，然后在 Mac 上打开以下载。", "复制链接，然后在 Mac 上打开以下载免费 App。"],
     ko: ["Mac으로 보내기", "Mac용 링크 복사", "링크가 복사되었습니다. Mac에서 여세요", "지금 iPhone에서 보고 있습니다. AirDrop이나 메시지로 이 링크를 자신에게 보낸 다음 Mac에서 열어 다운로드하세요.", "링크를 복사한 다음 Mac에서 열어 무료 앱을 다운로드하세요."],
-    ru: ["Отправить на Mac", "Скопировать ссылку для Mac", "Ссылка скопирована — откройте её на Mac", "Вы на iPhone — отправьте себе эту ссылку через AirDrop или сообщение, затем откройте её на Mac, чтобы скачать приложение.", "Скопируйте ссылку и откройте её на Mac, чтобы скачать бесплатное приложение."],
-    pl: ["Wyślij na Maca", "Kopiuj link dla Maca", "Link skopiowany — otwórz go na Macu", "Jesteś na iPhonie — wyślij sobie ten link przez AirDrop lub wiadomość, a potem otwórz go na Macu, aby pobrać aplikację.", "Skopiuj link, a potem otwórz go na Macu, aby pobrać darmową aplikację."],
-    tr: ["Mac’ine gönder", "Mac’in için bağlantıyı kopyala", "Bağlantı kopyalandı — Mac’inde aç", "iPhone’dasın — bu bağlantıyı AirDrop veya mesajla kendine gönder, sonra indirmek için Mac’inde aç.", "Bağlantıyı kopyala, sonra ücretsiz uygulamayı indirmek için Mac’inde aç."],
+    ru: ["Отправить на Mac", "Скопировать ссылку для Mac", "Ссылка скопирована. Откройте её на Mac", "Вы на iPhone. Отправьте себе эту ссылку через AirDrop или сообщение, затем откройте её на Mac, чтобы скачать приложение.", "Скопируйте ссылку и откройте её на Mac, чтобы скачать бесплатное приложение."],
+    pl: ["Wyślij na Maca", "Kopiuj link dla Maca", "Link skopiowany. Otwórz go na Macu", "Jesteś na iPhonie. Wyślij sobie ten link przez AirDrop lub wiadomość, a potem otwórz go na Macu, aby pobrać aplikację.", "Skopiuj link, a potem otwórz go na Macu, aby pobrać darmową aplikację."],
+    tr: ["Mac’ine gönder", "Mac’in için bağlantıyı kopyala", "Bağlantı kopyalandı. Mac’inde aç", "iPhone’dasın. Bu bağlantıyı AirDrop veya mesajla kendine gönder, sonra indirmek için Mac’inde aç.", "Bağlantıyı kopyala, sonra ücretsiz uygulamayı indirmek için Mac’inde aç."],
     "zh-hant": ["傳送到你的 Mac", "拷貝 Mac 下載連結", "已拷貝連結，請在 Mac 上打開", "你正在使用 iPhone：用 AirDrop 或訊息把這個連結傳給自己，然後在 Mac 上打開即可下載。", "拷貝連結，然後在 Mac 上打開，即可下載免費 App。"],
-    uk: ["Надіслати на Mac", "Скопіювати посилання для Mac", "Посилання скопійовано — відкрийте його на Mac", "Ви на iPhone — надішліть собі це посилання через AirDrop або в повідомленні, а потім відкрийте його на Mac, щоб завантажити програму.", "Скопіюйте посилання, а потім відкрийте його на Mac, щоб завантажити безкоштовну програму."],
+    uk: ["Надіслати на Mac", "Скопіювати посилання для Mac", "Посилання скопійовано. Відкрийте його на Mac", "Ви на iPhone. Надішліть собі це посилання через AirDrop або в повідомленні, а потім відкрийте його на Mac, щоб завантажити програму.", "Скопіюйте посилання, а потім відкрийте його на Mac, щоб завантажити безкоштовну програму."],
     sl: ["Pošljite na svoj Mac", "Kopirajte povezavo za svoj Mac", "Povezava je kopirana – odprite jo na Macu", "Ste na iPhonu – pošljite si to povezavo s funkcijo AirDrop ali v sporočilu in jo nato odprite na Macu, da prenesete aplikacijo.", "Kopirajte povezavo in jo nato odprite na Macu, da prenesete brezplačno aplikacijo."],
     cs: ["Poslat na Mac", "Zkopírovat odkaz pro Mac", "Odkaz zkopírován – otevřete ho na Macu", "Jste na iPhonu – pošlete si tento odkaz přes AirDrop nebo zprávou a pak ho otevřete na Macu, kde si aplikaci stáhnete.", "Zkopírujte odkaz a otevřete ho na Macu, kde si bezplatnou aplikaci stáhnete."],
     sk: ["Poslať do Macu", "Kopírovať odkaz pre Mac", "Odkaz je skopírovaný – otvorte ho na Macu", "Ste na iPhone – pošlite si tento odkaz cez AirDrop alebo správou a potom ho otvorte na Macu, kde si aplikáciu stiahnete.", "Skopírujte odkaz a potom ho otvorte na Macu, kde si bezplatnú aplikáciu stiahnete."],
@@ -115,7 +115,7 @@
     fi: ["Lähetä se Macillesi", "Kopioi linkki Macillesi", "Linkki kopioitu – avaa se Macillasi", "Olet iPhonellasi – lähetä tämä linkki itsellesi AirDropilla tai viestinä ja avaa se sitten Macillasi ladataksesi sovelluksen.", "Kopioi linkki ja avaa se Macillasi ladataksesi ilmaisen sovelluksen."],
     hu: ["Küldje át a Macre", "Hivatkozás másolása a Machez", "A hivatkozás kimásolva – nyissa meg a Macen", "iPhone-on van – küldje el magának ezt a hivatkozást AirDroppal vagy üzenetben, majd nyissa meg a Macen a letöltéshez.", "Másolja ki a hivatkozást, majd nyissa meg a Macen az ingyenes app letöltéséhez."],
     ro: ["Trimiteți-l pe Mac", "Copiați linkul pentru Mac", "Link copiat – deschideți-l pe Mac", "Sunteți pe iPhone – trimiteți-vă linkul prin AirDrop sau printr-un mesaj, apoi deschideți-l pe Mac pentru a descărca.", "Copiați linkul, apoi deschideți-l pe Mac pentru a descărca aplicația gratuită."],
-    el: ["Αποστολή στο Mac", "Αντιγραφή συνδέσμου για το Mac σας", "Ο σύνδεσμος αντιγράφηκε — ανοίξτε τον στο Mac σας", "Βρίσκεστε στο iPhone σας — στείλτε αυτόν τον σύνδεσμο στον εαυτό σας με AirDrop ή μήνυμα και ανοίξτε τον στο Mac σας για λήψη.", "Αντιγράψτε τον σύνδεσμο και ανοίξτε τον στο Mac σας για να κατεβάσετε τη δωρεάν εφαρμογή."]
+    el: ["Αποστολή στο Mac", "Αντιγραφή συνδέσμου για το Mac σας", "Ο σύνδεσμος αντιγράφηκε. Ανοίξτε τον στο Mac σας", "Βρίσκεστε στο iPhone σας. Στείλτε αυτόν τον σύνδεσμο στον εαυτό σας με AirDrop ή μήνυμα και ανοίξτε τον στο Mac σας για λήψη.", "Αντιγράψτε τον σύνδεσμο και ανοίξτε τον στο Mac σας για να κατεβάσετε τη δωρεάν εφαρμογή."]
   };
   // <html lang> is "pl", "pt-BR", "zh-Hans", "zh-Hant", ...: try the full tag, then its language part.
   var pageLang = (document.documentElement.lang || "en").toLowerCase();
@@ -275,8 +275,8 @@
     if (kind === "card") {
       // On a non-Mac the CTA is a hand-off (share/copy), not a download.
       title.textContent = isMac
-        ? "While it downloads — want updates?"
-        : "While you're here — want updates?";
+        ? "While it downloads, want updates?"
+        : "While you're here, want updates?";
     } else {
       title.textContent = "Want occasional updates?";
     }
@@ -371,16 +371,16 @@
           form.hidden = true;
           consent.hidden = true;
           msg.hidden = true;
-          title.textContent = "You're on the list — thanks!";
+          title.textContent = "You're on the list. Thanks!";
           rememberSubscribed();
         } else {
           showError((data && data.error) ||
-            "Something went wrong — please try again later.");
+            "Something went wrong. Please try again later.");
           btn.disabled = false;
           btn.textContent = "Notify me";
         }
       }).catch(function () {
-        showError("Couldn't reach the signup service — please try again later.");
+        showError("Couldn't reach the signup service. Please try again later.");
         btn.disabled = false;
         btn.textContent = "Notify me";
       });

@@ -9,10 +9,20 @@ the row sits between <!-- family:start --> and <!-- family:end --> right after t
 import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FAMILY = json.load(open(os.path.expanduser("~/Coding/App Release/site-kit/frontend/family.json"), encoding="utf-8"))
-# LookSwitch is not a kit site yet; link its homepage in every language until family.json lists it.
-if not any(f["id"] == "lookswitch" for f in FAMILY):
-    FAMILY.append({"id": "lookswitch", "name": "LookSwitch", "url": "https://lookswitch.app", "langs": ["en"], "langPath": "/"})
+FAMILY_JSON = os.path.expanduser("~/Coding/App Release/site-kit/frontend/family.json")
+if not os.path.exists(FAMILY_JSON):  # the Windows PC keeps the same folder on Y:
+    FAMILY_JSON = "Y:/Coding/App Release/site-kit/frontend/family.json"
+FAMILY = json.load(open(FAMILY_JSON, encoding="utf-8"))
+# LookSwitch (id "glance" in family.json) has a page in every one of these languages (lookswitch.app, checked
+# 6 Dec 2026), but family.json still lists it as English only: link its page in the visitor's language.
+LOOKSWITCH_LANGS = ["en", "cs", "da", "de", "es", "fr", "it", "hu", "nl", "no", "pl", "pt", "ro", "sk", "sl", "fi", "sv",
+                    "tr", "el", "ru", "uk", "ja", "ko", "zh", "zh-hant"]
+lookswitch = next((f for f in FAMILY if "lookswitch.app" in f["url"]), None)
+if lookswitch is None:
+    lookswitch = {"id": "lookswitch", "name": "LookSwitch", "url": "https://lookswitch.app", "langs": []}
+    FAMILY.append(lookswitch)
+lookswitch["langs"] = sorted(set(lookswitch["langs"]) | set(LOOKSWITCH_LANGS))
+lookswitch["langPath"] = "/{lang}/"
 DEV = "https://apps.apple.com/developer/sebastian-skoic/id6781458182"  # same name as in the App Store
 MORE = {"en": "More apps by Sebastian Škoić", "cs": "Další aplikace od Sebastiana Škoiće", "da": "Flere apps fra Sebastian Škoić",
         "de": "Weitere Apps von Sebastian Škoić", "el": "Περισσότερες εφαρμογές από τον Sebastian Škoić", "es": "Más apps de Sebastian Škoić",
@@ -45,9 +55,9 @@ for d, dirs, files in os.walk(ROOT):
         p = os.path.join(d, name)
         rel = os.path.relpath(p, ROOT)
         lang = rel.split(os.sep)[0] if os.sep in rel and rel.split(os.sep)[0] in MORE else "en"
-        s = open(p, encoding="utf-8").read()
+        s = open(p, encoding="utf-8", newline="").read()
         new, k = MADE.subn(lambda m: m.group(1) + row(lang), s, count=1)
         if k and new != s:
-            open(p, "w", encoding="utf-8").write(new)
+            open(p, "w", encoding="utf-8", newline="").write(new)
             n += 1
 print(f"{n} pages updated")
