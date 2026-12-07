@@ -922,7 +922,11 @@
   }
 
   function mount(status) {
-    var cta = document.querySelector(".hero .cta");
+    // The first gift spot that is on screen: phones and computers each hide the other's download area.
+    var cta = Array.prototype.filter.call(document.querySelectorAll(".hero .cta"), function (c) {
+      var area = c.closest(".for-touch, .for-computer");
+      return !area || area.offsetParent !== null;
+    })[0];
     if (!cta || document.querySelector("[data-offer-link]")) return;
 
     var trigger = el("button", "offer-link");

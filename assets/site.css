@@ -917,7 +917,7 @@ html { scroll-padding-top: 84px; }
   .home-shots img{scroll-snap-align:center}
 }
 /* ---------- Video-first hero: cover + play button; YouTube loads only after a press ---------- */
-.hero-v{padding-top:var(--sp-3xl)}
+.hero-v{padding-top:var(--sp-xl)}
 .hero-video{position:relative;max-width:860px;margin:0 auto var(--sp-xl);aspect-ratio:16/9;border-radius:var(--r-sheet);overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:var(--shadow-float);container-type:inline-size}
 .hero-video iframe,.hv-play,.hv-play img{position:absolute;inset:0;width:100%;height:100%;border:0}
 .hv-play{display:block;padding:0;margin:0;background:none;cursor:pointer;font:inherit;color:#fff}
@@ -933,7 +933,7 @@ html { scroll-padding-top: 84px; }
 @media (hover:hover){.hv-play:hover .hv-btn{transform:scale(1.06)}.hv-play:hover img{transform:scale(1.015)}}
 .hv-play:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .hero-v .eyebrow{margin-top:var(--sp-4xl)}
-@media (max-width:520px){.hero-v{padding-top:var(--sp-2xl)}.hero-video{border-radius:var(--r-card);margin-bottom:var(--sp-l)}.hv-label{font-size:12px;right:10px;top:10px;padding:5px 10px}.hv-cap{bottom:7%}}
+@media (max-width:520px){.hero-v{padding-top:var(--sp-m)}.hero-video{border-radius:var(--r-card);margin-bottom:var(--sp-l)}.hv-label{font-size:12px;right:10px;top:10px;padding:5px 10px}.hv-cap{bottom:7%}}
 @media (prefers-reduced-motion:reduce){.hv-play img,.hv-btn{transition:none}}
 
 /* ============================================================
@@ -1388,6 +1388,15 @@ a.get-soon[href]:hover{border-color:var(--accent);background:color-mix(in srgb,v
 
 
 /* ===== Download stage, look 3 (7 Dec 2026). Markup: scripts/store-buttons.py; device switch: assets/site.js ===== */
+/* Computers (a mouse or trackpad) get the stage (.for-computer); phones and tablets keep today's page (.for-touch),
+   as Sebastian chose on 7 Dec 2026. On computers the headline moves above the stage. */
+@media (hover:hover) and (pointer:fine){
+  .for-touch{display:none!important}
+  .hero-v{display:flex;flex-direction:column;padding-top:var(--sp-3xl)}
+  .hero-v>h1{order:-2}
+  .hero-v>.sub{order:-1}
+}
+@media not all and (hover:hover) and (pointer:fine){.for-computer{display:none!important}}
 /* ============================================================
    Download stage (look 3: two devices on stage)
    Everything prefixed dl- can move into site.css as it is.

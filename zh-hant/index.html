@@ -117,11 +117,72 @@
 </header>
 
 <main id="main">
-  <section class="hero wrap hero-v">
-    <h1>用<span class="grad">一根手指</span><span class="eb-nw">操作整部 Mac。</span></h1>
-    <p class="sub">在房間任何角落，都能把 iPhone 或 iPad 當成滑鼠、觸控板、鍵盤，還有一組會隨著你正在用的 Mac App 自動更換的快速鍵按鈕。</p>
+  <section class="hero wrap hero-v">    <div class="hero-video for-touch" data-yt="gZqlpy_W9Wo">
+      <button class="hv-play" type="button" aria-label="播放 Control My Mac 影片（1 分鐘，有聲音）">
+        <img src="/assets/video-cover.webp" srcset="/assets/video-cover-800.webp 800w, /assets/video-cover.webp 1280w" sizes="(max-width: 900px) 100vw, 860px" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+        <span class="hv-cap" aria-hidden="true"><span class="hv-cap-1">電影之夜、照片、簡報。</span><span class="hv-cap-2">坐著就能操控。</span></span>
+        <span class="hv-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="hv-label" aria-hidden="true">觀看影片 · 1 分鐘</span>
+      </button>
+    </div>
+
     <!-- get:start (built by scripts/store-buttons.py; change scripts/store-buttons.json, not this block) -->
-  <div class="dl"><div class="dl-stage">
+    <div class="get for-touch">
+    <div class="get-main" data-main="mac">
+      <div class="cta">
+        <a class="btn btn-primary" data-dl-cta href="/zh-hant/download">免費下載 Mac 版輔助 App</a>
+        <a class="btn btn-quiet" data-dl-alt hidden href="/download.dmg">仍要下載 .dmg</a>
+      </div>
+      <p class="cta-note" data-dl-note>macOS 14+ · iOS/iPadOS 18+ · 免費 · 不需帳號 · 絕不收集 App 使用情況</p>
+    </div>
+    <div class="get-main" data-main="ios" hidden>
+      <a class="store-badge" href="https://apps.apple.com/app/id6781458180?pt=129029065&amp;ct=website&amp;mt=8" aria-label="在 App Store 下載 Control My Mac"><img src="/assets/badges/app-store/zh-hant.svg" alt="" width="147" height="54"></a>
+    </div>
+    <div class="get-main" data-main="android" hidden>
+      <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.controlmymac.controller&amp;referrer=utm_source%3Dcontrolmymac.com%26utm_medium%3Dwebsite%26utm_campaign%3Ddownload" aria-label="在 Google Play 取得 Control My PC"><img src="/assets/badges/google-play/zh-hant.png" alt="" width="207.6" height="80.4" style="width:207.6px;height:80.4px;margin:-13.2px -13.2px"></a>
+    </div>
+    <div class="get-main" data-main="windows" hidden>
+      <a class="store-badge store-badge-ms" href="https://apps.microsoft.com/detail/9P7H2FKL3JH3?cid=website" aria-label="在 Microsoft Store 取得 Control My PC"><img src="/assets/badges/microsoft-store/en.svg" alt="" height="54" style="height:54px"></a>
+          <p class="cta-note"><a href="https://get.microsoft.com/installer/download/9P7H2FKL3JH3">下載 Windows 版</a> · Windows 10+</p>
+    </div>
+    <div class="get-groups">
+      <div class="get-group">
+        <p class="get-head">在手機上</p>
+        <div class="get-row">
+          <div class="get-tile">
+            <p class="get-cap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7.5V5.5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h5.5"/><rect x="13" y="10" width="8" height="10.5" rx="1.8"/></svg><span>iPhone 與 iPad</span></p>
+            <a class="store-badge" href="https://apps.apple.com/app/id6781458180?pt=129029065&amp;ct=website&amp;mt=8" aria-label="在 App Store 下載 Control My Mac"><img src="/assets/badges/app-store/zh-hant.svg" alt="" width="120" height="44"></a>
+          </div>
+          <div class="get-tile">
+            <p class="get-cap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 5.8h.01"/></svg><span>Android<small>Control My PC</small></span></p>
+            <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.controlmymac.controller&amp;referrer=utm_source%3Dcontrolmymac.com%26utm_medium%3Dwebsite%26utm_campaign%3Ddownload" aria-label="在 Google Play 取得 Control My PC"><img src="/assets/badges/google-play/zh-hant.png" alt="" width="169.2" height="65.5" style="width:169.2px;height:65.5px;margin:-10.7px -10.7px"></a>
+          </div>
+        </div>
+      </div>
+      <div class="get-group">
+        <p class="get-head">在電腦上</p>
+        <div class="get-row">
+          <div class="get-tile">
+            <p class="get-cap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></svg><span>Mac</span></p>
+            <a class="btn btn-quiet" data-dl-cta href="/download">下載 Mac 版</a>
+          </div>
+          <div class="get-tile">
+            <p class="get-cap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg><span>Windows<small>Control My PC</small></span></p>
+            <a class="store-badge store-badge-ms" href="https://apps.microsoft.com/detail/9P7H2FKL3JH3?cid=website" aria-label="在 Microsoft Store 取得 Control My PC"><img src="/assets/badges/microsoft-store/en.svg" alt="" height="44" style="height:44px"></a>
+          <p class="cta-note"><a href="https://get.microsoft.com/installer/download/9P7H2FKL3JH3">下載 Windows 版</a> · Windows 10+</p>
+          </div>
+        </div>
+      </div>
+      <p class="pair-note">兩者都需要：手機上的 App，以及電腦上的免費 App。</p>
+    </div>
+    <div class="get-qr" data-get-qr hidden>
+      <img src="/assets/qr-app.svg" alt="" width="112" height="112">
+      <p>用手機掃描以取得 App</p>
+    </div>
+    </div>
+    <!-- get:end -->
+    <!-- dl:start (computers; built by scripts/store-buttons.py) -->
+  <div class="dl for-computer"><div class="dl-stage">
     <h2 class="dl-after-title" data-view="download" hidden>就快好了。</h2>
     <p class="dl-status" data-view="download" data-dev="mac" role="status" hidden>Mac App 正在下載，只剩三個簡單步驟。</p>
     <p class="dl-status" data-view="download" data-dev="windows" role="status" hidden>Control My PC 正在下載，只剩三個簡單步驟。</p>
@@ -215,7 +276,7 @@
     <div class="cta dl-offer"></div>
     <p class="dl-any">任何手機都能搭配任何電腦使用。</p>
   </div></div>
-  <!-- get:end -->
+  <!-- dl:end -->
 
     <!-- featured:start -->
     <section class="featured" aria-label="媒體報導">
@@ -227,6 +288,11 @@
       </div>
     </section>
     <!-- featured:end -->
+
+    <p class="eyebrow for-touch"><span class="eb-kicker"><span class="eb-kicker-text">你的 iPhone 或 iPad</span></span><span class="visually-hidden"> → </span><span class="eb-text"><span class="eb-main"><span class="eb-nw">Mac 的觸控板、</span><span class="eb-nw">鍵盤、</span><span class="eb-nw">隨 App 切換的 Grid 和遙控器</span></span><span class="eb-sep"> </span><span class="eb-free"><span class="visually-hidden">· </span>免費 Mac App</span></span></p>
+    <h1>用<span class="grad">一根手指</span><span class="eb-nw">操作整部 Mac。</span></h1>
+    <p class="sub">在房間任何角落，都能把 iPhone 或 iPad 當成滑鼠、觸控板、鍵盤，還有一組會隨著你正在用的 Mac App 自動更換的快速鍵按鈕。</p>
+
   </section>
 
   <section id="features">
@@ -422,8 +488,8 @@
       <div class="final">
         <h2 class="h2">不到一分鐘就能設定完成</h2>
         <p class="lead">Mac 這一端只要 30 秒就能裝好。從 App Store 取得 iPhone 或 iPad App，再掃描一次就能配對。</p>
-        <!-- get2:start (built by scripts/store-buttons.py) -->
-  <div class="dl"><div class="dl-stage">
+        <!-- get2:start (computers; built by scripts/store-buttons.py) -->
+  <div class="dl for-computer"><div class="dl-stage">
     <h2 class="dl-after-title" data-view="download" hidden>就快好了。</h2>
     <p class="dl-status" data-view="download" data-dev="mac" role="status" hidden>Mac App 正在下載，只剩三個簡單步驟。</p>
     <p class="dl-status" data-view="download" data-dev="windows" role="status" hidden>Control My PC 正在下載，只剩三個簡單步驟。</p>
@@ -494,6 +560,11 @@
     <p class="dl-any">任何手機都能搭配任何電腦使用。</p>
   </div></div>
   <!-- get2:end -->
+        <div class="cta for-touch">
+          <a class="btn btn-primary" data-dl-cta href="/zh-hant/download">免費下載 Mac 版輔助 App</a>
+          <a class="btn btn-quiet" data-dl-alt hidden href="/download.dmg">仍要下載 .dmg</a>
+        </div>
+        <p class="cta-note for-touch" data-dl-note>macOS 14+ · iOS/iPadOS 18+ · 免費 Mac App · 不需帳號</p>
       </div>
     </div>
   </section>

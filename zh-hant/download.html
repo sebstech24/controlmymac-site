@@ -82,12 +82,12 @@
 
 <main id="main">
   <section class="hero wrap download-hero">
-    <p class="pill" data-dl-dev="mac ios">免費的 Mac 搭配 App</p>
-    <h1 data-dl-dev="mac ios">下載 <span class="grad">Mac</span> 版 Control My Mac。</h1>
-    <h1 data-dl-dev="windows android" hidden>下載 <span class="grad">Windows</span> 版 Control My PC。</h1>
-    <p class="sub" data-dl-dev="mac ios">安裝這個選單列搭配 App，打開它，再用 iPhone 或 iPad App 掃描 QR 碼。Mac App 是免費的，配對時一定要有它。</p>
-    <!-- get:start (built by scripts/store-buttons.py; change scripts/store-buttons.json, not this block) -->
-  <div class="dl"><div class="dl-stage">
+    <p class="pill" data-dl-dev="mac ios android">免費的 Mac 搭配 App</p>
+    <h1 data-dl-dev="mac ios android">下載 <span class="grad">Mac</span> 版 Control My Mac。</h1>
+    <h1 class="for-computer" data-dl-dev="windows" hidden>下載 <span class="grad">Windows</span> 版 Control My PC。</h1>
+    <p class="sub" data-dl-dev="mac ios android">安裝這個選單列搭配 App，打開它，再用 iPhone 或 iPad App 掃描 QR 碼。Mac App 是免費的，配對時一定要有它。</p>
+    <!-- dl:start (computers; built by scripts/store-buttons.py) -->
+  <div class="dl for-computer"><div class="dl-stage">
     <h2 class="dl-after-title" data-view="download" hidden>就快好了。</h2>
     <p class="dl-status" data-view="download" data-dev="mac" role="status" hidden>Mac App 正在下載，只剩三個簡單步驟。</p>
     <p class="dl-status" data-view="download" data-dev="windows" role="status" hidden>Control My PC 正在下載，只剩三個簡單步驟。</p>
@@ -181,9 +181,48 @@
     <div class="cta dl-offer"></div>
     <p class="dl-any">任何手機都能搭配任何電腦使用。</p>
   </div></div>
-  <!-- get:end -->
-    <p class="cta-note" data-dl-dev="mac ios">macOS 14+ · Apple 晶片 · Intel 最高支援到 <a href="https://github.com/sebstech24/controlmymac-site/releases/download/v1.2.3/ControlMyMac-1.2.3.dmg">1.2.3 版</a> · 不需帳號</p>
-    <p class="cta-note" data-dl-dev="mac ios">已使用 Apple Developer ID 簽署，並經過 Apple 公證，因此 macOS 會正常打開它。</p>
+  <!-- dl:end -->
+    <div class="cta download-actions for-touch">
+      <a class="btn btn-primary" data-dl-cta href="/download.dmg">立即下載</a>
+      <a class="btn btn-quiet" href="https://github.com/sebstech24/controlmymac-site/releases">在 GitHub 上查看</a>
+    </div>
+    <p class="cta-note" data-dl-dev="mac ios android">macOS 14+ · Apple 晶片 · Intel 最高支援到 <a href="https://github.com/sebstech24/controlmymac-site/releases/download/v1.2.3/ControlMyMac-1.2.3.dmg">1.2.3 版</a> · 不需帳號</p>
+    <p class="cta-note" data-dl-dev="mac ios android">已使用 Apple Developer ID 簽署，並經過 Apple 公證，因此 macOS 會正常打開它。</p>
+    <p class="sub for-touch" style="margin-top:1.5rem">接著取得 iPhone 或 iPad App，<strong>現已上架 <a href="https://apps.apple.com/app/id6781458180">App Store</a></strong>。它是遙控器，而這個免費的 Mac App 則是與它配對的接收端。</p>
+    <!-- get:start (built by scripts/store-buttons.py; change scripts/store-buttons.json, not this block) -->
+    <div class="get get-other for-touch">
+    <div class="get-groups">
+      <div class="get-group">
+        <p class="get-head">在手機上</p>
+        <div class="get-row">
+          <div class="get-tile">
+            <p class="get-cap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7.5V5.5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h5.5"/><rect x="13" y="10" width="8" height="10.5" rx="1.8"/></svg><span>iPhone 與 iPad</span></p>
+            <a class="store-badge" href="https://apps.apple.com/app/id6781458180?pt=129029065&amp;ct=website&amp;mt=8" aria-label="在 App Store 下載 Control My Mac"><img src="/assets/badges/app-store/zh-hant.svg" alt="" width="120" height="44"></a>
+          </div>
+          <div class="get-tile">
+            <p class="get-cap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 5.8h.01"/></svg><span>Android<small>Control My PC</small></span></p>
+            <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.controlmymac.controller&amp;referrer=utm_source%3Dcontrolmymac.com%26utm_medium%3Dwebsite%26utm_campaign%3Ddownload" aria-label="在 Google Play 取得 Control My PC"><img src="/assets/badges/google-play/zh-hant.png" alt="" width="169.2" height="65.5" style="width:169.2px;height:65.5px;margin:-10.7px -10.7px"></a>
+          </div>
+        </div>
+      </div>
+      <div class="get-group">
+        <p class="get-head">在電腦上</p>
+        <div class="get-row">
+          <div class="get-tile">
+            <p class="get-cap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg><span>Windows<small>Control My PC</small></span></p>
+            <a class="store-badge store-badge-ms" href="https://apps.microsoft.com/detail/9P7H2FKL3JH3?cid=website" aria-label="在 Microsoft Store 取得 Control My PC"><img src="/assets/badges/microsoft-store/en.svg" alt="" height="44" style="height:44px"></a>
+          <p class="cta-note"><a href="https://get.microsoft.com/installer/download/9P7H2FKL3JH3">下載 Windows 版</a> · Windows 10+</p>
+          </div>
+        </div>
+      </div>
+      <p class="pair-note">兩者都需要：手機上的 App，以及電腦上的免費 App。</p>
+    </div>
+    <div class="get-qr" data-get-qr hidden>
+      <img src="/assets/qr-app.svg" alt="" width="112" height="112">
+      <p>用手機掃描以取得 App</p>
+    </div>
+    </div>
+    <!-- get:end -->
   </section>
 </main>
 

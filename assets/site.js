@@ -167,7 +167,7 @@
     var own = pick;
     var ownLabel = own && ((own.textContent || "").trim() || own.getAttribute("aria-label"));
     for (var o = 0; own && ownLabel && o < dlCtas.length; o++) {
-      if (dlCtas[o].closest(".dl")) { continue; } // the download area already shows every app
+      if (dlCtas[o].closest(".get, .dl")) { continue; } // the download area already shows every app
       dlCtas[o].href = own.href;
       if (!dlCtas[o].hasAttribute("data-dl-label")) { dlCtas[o].textContent = ownLabel; } // the nav pill keeps "Download"
       var macNote = dlCtas[o].closest(".cta") && dlCtas[o].closest(".cta").nextElementSibling;
@@ -191,7 +191,23 @@
     for (var n = 0; n < dlNotes.length; n++) { dlNotes[n].textContent = noteText; }
   }
 
-  // Download stage (look 3, scripts/store-buttons.py): every block shows the steps for this device. Without JS
+  // Phones and tablets (scripts/store-buttons.py, the "get" area): the main button follows the visitor's
+  // device. The Mac download is the default (and the only one without JS); "[data-main=ios|android|windows]"
+  // replaces it on that device.
+  var mainPick = device !== "mac" && document.querySelector('[data-main="' + device + '"]');
+  var mains = document.querySelectorAll("[data-main]");
+  for (var mi = 0; mainPick && mi < mains.length; mi++) {
+    var mainBox = mains[mi];
+    if (mainBox === mainPick) { mainBox.hidden = false; }
+    else if (mainBox.getAttribute("data-main") === "mac") {
+      // Keep this box: assets/offer.js puts the gift link in it, under the Mac button. Hide only the button and its note.
+      var macParts = mainBox.querySelectorAll(".cta, [data-dl-note]");
+      for (var mp = 0; mp < macParts.length; mp++) { macParts[mp].style.display = "none"; }
+      mainBox.parentNode.insertBefore(mainPick, mainBox);
+    } else { mainBox.hidden = true; }
+  }
+
+  // Download stage for computers (look 3, scripts/store-buttons.py): every block shows the steps for this device. Without JS
   // it is the Mac view. A click on Download starts the file and turns the block into "what's next".
   var dlDev = device === "ios" || device === "windows" ? device : device === "android" || device === "phone" ? "android" : "mac";
   function dlShow(root, view) {
