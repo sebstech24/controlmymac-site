@@ -23,7 +23,11 @@
   }
 
   var KEY = "cmm-audience";
-  var DOWNLOAD_PAGE_URL = "https://www.controlmymac.com/download";
+  // The link sent to the Mac opens in the language of the page it was sent from. English carries ?lang=en so a
+  // Mac that remembers another language (assets/i18n.js) still shows English.
+  var langSeg = location.pathname.split("/")[1];
+  var DOWNLOAD_PAGE_URL = "https://www.controlmymac.com" +
+    (/^[a-z]{2}(-hant)?$/.test(langSeg) && langSeg !== "en" ? "/" + langSeg + "/download" : "/download?lang=en");
   var PAGES = {
     "one-hand": { href: "/one-hand", label: "One-finger control" },
     "couch":    { href: "/couch",    label: "Couch mode" },

@@ -83,7 +83,11 @@
   // First-visit / remembered redirect — only ever triggered from an English (unprefixed) URL,
   // so a visitor deliberately on /de/… is never bounced away.
   var stored = getStored();
-  if (current === "en") {
+  // A link that names English (?lang=en, e.g. "Send it to your Mac" from an English page) is shown in English.
+  var askedEn = /[?&]lang=en(&|$)/.test(location.search);
+  if (current === "en" && askedEn) {
+    if (!stored) setStored("en");
+  } else if (current === "en") {
     // One-time move to a language that did not exist when the stored one was picked for them.
     var moved = true;
     try { moved = !!localStorage.getItem(MOVED_KEY); localStorage.setItem(MOVED_KEY, "1"); } catch (e) {}
@@ -97,7 +101,9 @@
       if (want !== "en") { setStored(want); go(want); return; }
     }
   } else {
-    setStored(current); // landing directly on a localized page records that preference
+    // Landing on a localized page records it only when nothing was chosen yet: one visit to /ja/ (a shared link,
+    // a page check) must not turn every later English link Japanese. The switcher still changes it.
+    if (!stored) setStored(current);
   }
 
   // Build the switcher UI (progressive enhancement; hidden until JS populates it).
