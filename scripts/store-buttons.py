@@ -37,27 +37,14 @@ from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONF = json.load(open(os.path.join(ROOT, "scripts", "store-buttons.json"), encoding="utf-8"))
-WAITLIST = json.load(open(os.path.join(ROOT, "scripts", "waitlist-i18n.json"), encoding="utf-8"))
 LANGS = list(CONF["copy"])  # "en" first, then the language folders
 REMOTE = "--remote-badges" in sys.argv
 
 START = "<!-- get:start (built by scripts/store-buttons.py; change scripts/store-buttons.json, not this block) -->"
 END = "<!-- get:end -->"
 TM_START, TM_END = "<!-- tm:start -->", "<!-- tm:end -->"
-WAITLIST_JS = '<script src="/assets/waitlist.js" defer></script>'
 BADGE_H = 44  # px on screen; Apple asks for 40 or more, Google for the same size as the badge next to it
 
-# Device icons in the site's line style (24 grid, 1.8 stroke, round ends). Plain device shapes on purpose: Apple's and
-# Google's brand rules do not allow their logos, or drawings of their products, outside the official badges.
-_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" '
-        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>')
-ICON = {
-    "mac": _SVG % '<rect x="4" y="4.5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/>',
-    "windows": _SVG % '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>',
-    "phones": _SVG % ('<path d="M15 7.5V5.5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h5.5"/>'
-                      '<rect x="13" y="10" width="8" height="10.5" rx="1.8"/>'),
-    "android": _SVG % '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 5.8h.01"/>',
-}
 # The site's own App Store button, used until Apple's badge artwork is in assets/badges/app-store/.
 APPLE_GLYPH = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 '
                '1.57-2.987 1.5-.12-1.08.42-2.22 1.05-2.95.71-.85 1.99-1.47 2.93-1.51.1.14.18.29.19.38zM17.16 9.16c-1.65-.02'
@@ -70,13 +57,11 @@ APPLE_LOCALE = {"en": "en-us", "cs": "cs-cz", "da": "da-dk", "de": "de-de", "el"
                 "pl": "pl-pl", "pt": "pt-br", "ro": "ro-ro", "ru": "ru-ru", "sk": "sk-sk", "sl": "sl-si", "sv": "sv-se",
                 "tr": "tr-tr", "uk": "uk-ua", "zh": "zh-cn", "zh-hant": "zh-tw"}
 GOOGLE_LOCALE = {"pt": "pt-br", "uk": "ua", "zh": "zh-cn", "zh-hant": "zh-tw"}
-MICROSOFT_LOCALE = {"en": "en-us", "pt": "pt-br", "zh": "zh-cn", "zh-hant": "zh-tw", "no": "en-us"}
 # Google's web badge PNG carries its own clear space: 646 x 250 with the badge itself 564 x 168 in the middle.
 PLAY_PNG = (646, 250, 564, 168)
 
 
 TRACK = CONF["tracking"]
-MAIN_H = 54  # the main button's badge is a size up; the groups use BADGE_H
 
 
 def live(platform):
@@ -178,75 +163,6 @@ def google_play_button(lang, h=BADGE_H):
             f'style="width:{full_w * k:.1f}px;height:{full_h * k:.1f}px;margin:-{my:.1f}px -{mx:.1f}px"></a>')
 
 
-def windows_body(lang, h=BADGE_H):
-    """Microsoft's badge (its own artwork, served from this site), then the installer as a small link."""
-    words = CONF["copy"][lang]
-    label = esc(words["ms_aria"].replace("{name}", CONF["app_name"]["windows"]))
-    if REMOTE:
-        src = f"https://get.microsoft.com/images/{MICROSOFT_LOCALE.get(lang, lang)}%20dark.svg"
-    else:
-        src = "/" + (badge_file("microsoft-store", lang) or badge_file("microsoft-store", "en"))
-    note = f'<a href="{esc(CONF["links"]["windows"])}">{esc(words["win_btn"])}</a> · {esc(CONF["windows_needs"])}'
-    return (f'<a class="store-badge store-badge-ms" href="{esc(ms_href())}" aria-label="{label}">'
-            f'<img src="{src}" alt="" height="{h}" style="height:{h}px"></a>\n'
-            f'          <p class="cta-note">{note}</p>')
-
-
-def caption(icon, name, platform=None):
-    """Device icon plus name; a differently named Windows or Android app shows its own name underneath."""
-    other = CONF["app_name"].get(platform, CONF["app_name"]["site"]) if platform else CONF["app_name"]["site"]
-    extra = f'<small>{esc(other)}</small>' if other != CONF["app_name"]["site"] else ""
-    return f'<p class="get-cap">{ICON[icon]}<span>{name}{extra}</span></p>'
-
-
-def soon_pill(platform, name, lang, waitlist_href):
-    words = CONF["copy"][lang]
-    return (f'          <a class="get-soon" data-waitlist-href="{waitlist_href}">{ICON[platform]}<b>{name}</b>'
-            f'<span>{esc(words["soon"])}</span>'
-            f'<span class="get-notify" data-waitlist-link hidden>{esc(WAITLIST[lang]["submit"])}</span></a>\n')
-
-
-def tile(icon, name, body, platform=None):
-    return ('          <div class="get-tile">\n'
-            f'            {caption(icon, name, platform)}\n'
-            f'            {body}\n'
-            '          </div>\n')
-
-
-def group(head, items):
-    if not items:
-        return ""
-    return ('      <div class="get-group">\n'
-            f'        <p class="get-head">{esc(head)}</p>\n'
-            f'        <div class="get-row">\n{items}        </div>\n'
-            '      </div>\n')
-
-
-def groups(lang, apple_base, apple_label, waitlist_href, mac_tile=""):
-    """Every app, in two groups, so it is clear a phone app and a computer app go together. App Store first."""
-    words = CONF["copy"][lang]
-    phone = tile("phones", esc(words["phones"]), app_store_button(lang, apple_href(apple_base, TRACK["apple_ct"]), apple_label))
-    if live("android"):
-        phone += tile("android", "Android", google_play_button(lang), "android")
-    elif shown("android"):
-        phone += soon_pill("android", "Android", lang, waitlist_href)
-    computer = mac_tile
-    if live("windows"):
-        computer += tile("windows", "Windows", windows_body(lang), "windows")
-    elif shown("windows"):
-        computer += soon_pill("windows", "Windows", lang, waitlist_href)
-    return ('    <div class="get-groups">\n' + group(words["phone_head"], phone) + group(words["computer_head"], computer)
-            + f'      <p class="pair-note">{esc(words["both"])}</p>\n    </div>\n')
-
-
-def qr_block(lang):
-    """Shown on computers only (assets/site.js): the phone camera opens /app, which sends it to its own store."""
-    return ('    <div class="get-qr" data-get-qr hidden>\n'
-            '      <img src="/assets/qr-app.svg" alt="" width="112" height="112">\n'
-            f'      <p>{esc(CONF["copy"][lang]["qr"])}</p>\n'
-            '    </div>\n')
-
-
 def find(pattern, text, what, path):
     m = re.search(pattern, text, flags=re.S)
     if not m:
@@ -257,35 +173,122 @@ def find(pattern, text, what, path):
 APPLE_RE = r'<a class="(?:btn btn-appstore|store-badge)" href="(https://apps\.apple\.com/[^"?]*)[^"]*" aria-label="([^"]*)"'
 
 
-def homepage_block(lang, old, path):
-    """One main button for the visitor's device (assets/site.js picks it; without JS it is the Mac download, as
-    before), every app in two groups under it, and the QR code for computers. Keeps the page's own Mac button,
-    notes and App Store label as they are."""
-    mac_cta = find(r'<a class="btn btn-primary" data-dl-cta href="[^"]*">.*?</a>', old, "the Mac button", path).group(0)
-    mac_alt = find(r'<a class="btn btn-quiet" data-dl-alt hidden href="[^"]*">.*?</a>', old, "the .dmg link", path).group(0)
-    mac_note = find(r'<p class="cta-note" data-dl-note>.*?</p>', old, "the Mac note", path).group(0)
-    store = find(APPLE_RE, old, "the App Store button", path)
-    apple_base, apple_label = store.group(1), store.group(2)
-    main = ('    <div class="get-main" data-main="mac">\n'
-            f'      <div class="cta">\n        {mac_cta}\n        {mac_alt}\n      </div>\n'
-            f'      {mac_note}\n    </div>\n'
-            '    <div class="get-main" data-main="ios" hidden>\n'
-            f'      {app_store_button(lang, apple_href(apple_base, TRACK["apple_ct"]), apple_label, MAIN_H)}\n    </div>\n')
-    if live("android"):
-        main += f'    <div class="get-main" data-main="android" hidden>\n      {google_play_button(lang, MAIN_H)}\n    </div>\n'
-    if live("windows"):
-        main += f'    <div class="get-main" data-main="windows" hidden>\n      {windows_body(lang, MAIN_H)}\n    </div>\n'
-    mac_tile = tile("mac", "Mac", f'<a class="btn btn-quiet" data-dl-cta href="/download">{esc(CONF["copy"][lang]["mac_btn"])}</a>')
-    return (f'{START}\n    <div class="get">\n{main}'
-            f'{groups(lang, apple_base, apple_label, "#platforms", mac_tile)}{qr_block(lang)}'
-            f'    </div>\n    {END}')
+APPLE_RE = r'<a class="(?:btn btn-appstore|store-badge)" href="(https://apps\.apple\.com/[^"?]*)[^"]*" aria-label="([^"]*)"'
+VIDEO_RE = (r'data-yt="([\w-]+)">\s*<button class="(?:hv|dl)-play" type="button"(?: data-view="home")? aria-label="([^"]*)">.*?'
+            r'<span class="(?:hv|dl)-cap" aria-hidden="true"><span[^>]*>(.*?)</span><span[^>]*>(.*?)</span></span>')
+DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>'
+SHARE = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 '
+         '2-2v-6"/></svg>')
+# The same made-up pairing code on the drawn Mac screen and in the drawn phone camera.
+CODE = ('<span class="dl-code"><svg viewBox="0 0 11 11"><path fill-rule="evenodd" d="M0 0h3v3H0zM1 1v1h1V1zM8 0h3v3H8zM9 '
+        '1v1h1V1zM0 8h3v3H0zM1 9v1h1V9zM4 0h1v1H4zM6 1h1v1H6zM4 2h1v2H4zM0 4h2v1H0zM5 4h2v1H5zM9 4h2v1H9zM2 6h1v1H2zM4 '
+        '6h2v1H4zM7 6h1v2H7zM9 7h2v1H9zM4 8h1v2H4zM6 9h2v1H6zM9 9h1v2H9zM5 10h1v1H5z"/></svg></span>')
+MAC_FILE = "/download.dmg"
 
 
-def download_block(lang, apple_base, apple_label):
-    """Under the Mac download: the phone apps, the other computer, and the QR code."""
-    return (f'{START}\n    <div class="get get-other">\n'
-            f'{groups(lang, apple_base, apple_label, home(lang) + "#platforms")}{qr_block(lang)}'
-            f'    </div>\n    {END}')
+def marked(text, tag):
+    """[x] in the copy -> <a href=...>x</a>, <b>x</b> or <span class="grad">x</span>."""
+    a, b = text.index("["), text.index("]")
+    close = "</" + tag.split()[0].lstrip("<").rstrip(">") + ">"
+    return esc(text[:a]) + tag + esc(text[a + 1:b]) + close + esc(text[b + 1:])
+
+
+def link(text, href, icon=""):
+    a, b = text.index("["), text.index("]")
+    return f'{esc(text[:a])}<a href="{esc(href)}">{esc(text[a + 1:b])}{icon}</a>{esc(text[b + 1:])}'
+
+
+def step(dev, body, title="", view=None):
+    attrs = f' data-dev="{dev}"' + (f' data-view="{view}"' if view else "") + ("" if dev.startswith("mac") and view != "download" else " hidden")
+    return (f'      <div class="dl-step"{attrs}>\n{title}'
+            f'        <div class="dl-step-body">\n{body}        </div>\n      </div>\n')
+
+
+def title(num, text, view=None, hidden=False):
+    v = f' data-view="{view}"' if view else ""
+    n = f'<span class="dl-num">{num}</span>' if num else ""
+    return f'        <h2 class="dl-step-title"{v}{" hidden" if hidden else ""}>{n}{esc(text)}</h2>\n'
+
+
+def todo(words, os_):
+    items = "".join(f'<li><div><b>{esc(words[k])}</b><span>{esc(words[k + "_" + os_] if k != "todo_scan" else words["todo_scan_line"])}</span></div></li>'
+                    for k in ("todo_open", "todo_allow", "todo_scan"))
+    return f'          <ol class="dl-todo">{items}</ol>\n'
+
+
+def art(lang, video):
+    yt, label, cap1, cap2 = video
+    pc = CONF["app_name"]["android"]
+    return (
+        '    <div class="dl-art dl-cols">\n'
+        '      <div class="dl-computer">\n'
+        f'        <div class="dl-lid"><div class="dl-display" data-yt="{yt}">\n'
+        f'          <button class="dl-play" type="button" data-view="home" aria-label="{label}">\n'
+        '            <img src="/assets/video-cover.webp" srcset="/assets/video-cover-800.webp 800w, /assets/video-cover.webp 1280w" '
+        'sizes="(max-width: 720px) 70vw, 440px" alt="" width="1280" height="720" fetchpriority="high" decoding="async">\n'
+        f'            <span class="dl-cap" aria-hidden="true"><span>{cap1}</span><span>{cap2}</span></span>\n'
+        '            <span class="dl-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>\n'
+        '          </button>\n'
+        '          <div class="dl-desk" data-view="download" aria-hidden="true" hidden>\n'
+        '            <div class="dl-pair"><span class="dl-pair-head"><img src="/assets/control-my-mac-icon.png" alt="" width="180" height="180"><i></i></span>'
+        f'{CODE}<i></i></div>\n'
+        '          </div>\n'
+        '        </div></div>\n'
+        '        <div class="dl-base"></div>\n'
+        '        <span class="dl-link" aria-hidden="true"></span>\n'
+        '      </div>\n'
+        '      <div class="dl-phone" aria-hidden="true">\n'
+        '        <div class="dl-handset"><div class="dl-handset-screen">\n'
+        '          <div class="dl-logo-screen" data-view="home" data-dev="mac windows ios"><span class="dl-logo-glow"></span>'
+        f'<img class="dl-logo" src="/assets/icon-512.png" alt="" width="512" height="512"><span class="dl-logo-name">{esc(CONF["app_name"]["site"])}</span></div>\n'
+        '          <div class="dl-logo-screen" data-view="home" data-dev="android" hidden><span class="dl-logo-glow"></span>'
+        f'<img class="dl-logo" src="/assets/control-my-pc-icon-512.png" alt="" width="512" height="512" loading="lazy"><span class="dl-logo-name">{esc(pc)}</span></div>\n'
+        f'          <div class="dl-cam" data-view="download" hidden><div class="dl-cam-frame">{CODE}</div><i></i></div>\n'
+        '        </div></div>\n'
+        '      </div>\n'
+        '    </div>\n')
+
+
+def stage(lang, apple_base, apple_label, video=None, offer=False):
+    """The download stage (look 3, 7 Dec 2026). Every device's steps are in the page; assets/site.js shows the
+    visitor's (data-dev) and, after a click on the Mac or Windows download, the next steps (data-view). Without
+    JavaScript it is the Mac's."""
+    w = CONF["copy"][lang]
+    apple = apple_href(apple_base, TRACK["apple_ct"])
+    win_file = CONF["links"]["windows"]
+    meta = f'macOS 14+ · {esc(w["free"])} · {esc(w["no_account"])}'
+    win_meta = f'{esc(CONF["windows_needs"])} · {link(w["win_also"], ms_href())}<br>{esc(w["win_named"])}'
+    steps = (
+        step("ios", f'          {app_store_button(lang, apple, apple_label, 56)}\n')
+        + step("android", f'          {google_play_button(lang, 56)}\n          <p class="dl-caption">{esc(w["play_named"])}</p>\n')
+        + step("mac", f'          <a class="btn btn-primary dl-btn" data-dl-file href="{MAC_FILE}"><span>{DOWN}{esc(w["mac_btn"])}</span></a>\n'
+                      f'          <p class="dl-meta">{meta}</p>\n'
+                      f'          <p class="dl-alt">{link(w["mac_alt"], win_file, DOWN)}</p>\n',
+               title(1, w["mac_step"]), "home")
+        + step("windows", f'          <a class="btn btn-primary dl-btn" data-dl-file href="{esc(win_file)}"><span>{DOWN}{esc(w["win_btn"])}</span></a>\n'
+                          f'          <p class="dl-meta">{win_meta}</p>\n'
+                          f'          <p class="dl-alt">{link(w["win_alt"], MAC_FILE)}</p>\n',
+               title(1, w["win_step"]), "home")
+        + step("mac", todo(w, "mac") + f'          <p class="dl-alt">{link(w["again"], MAC_FILE)}</p>\n', view="download")
+        + step("windows", todo(w, "win") + f'          <p class="dl-alt">{link(w["again"], win_file)}</p>\n', view="download")
+        + step("mac windows",
+               '          <div class="dl-get">\n'
+               f'            <span class="dl-qr"><img src="/assets/qr-app.svg" alt="{esc(w["qr_alt"])}" width="88" height="88"></span>\n'
+               f'            <div class="dl-badges">{app_store_button(lang, apple, apple_label, 40)}{google_play_button(lang, 40)}</div>\n'
+               '          </div>\n'
+               f'          <p class="dl-caption">{esc(w["qr_caption"])}</p>\n',
+               title(2, w["phone_step"], "home") + title(0, w["no_app"], "download", True))
+        + step("ios", f'          <a class="btn btn-primary dl-btn dl-btn-wide" data-dl-cta href="/download"><span>{SHARE}{esc(w["ios_send"])}</span></a>\n'
+                      f'          <p class="dl-note">{marked(w["ios_note"], "<b>")}</p>\n')
+        + step("android", f'          <a class="btn btn-primary dl-btn dl-btn-wide" data-dl-cta href="/download"><span>{SHARE}{esc(w["and_send"])}</span></a>\n'
+                          f'          <p class="dl-note">{marked(w["and_note"], "<b>")}</p>\n'))
+    after = (f'    <h2 class="dl-after-title" data-view="download" hidden>{esc(w["after_title"])}</h2>\n'
+             f'    <p class="dl-status" data-view="download" data-dev="mac" role="status" hidden>{esc(w["after_mac"])}</p>\n'
+             f'    <p class="dl-status" data-view="download" data-dev="windows" role="status" hidden>{esc(w["after_win"])}</p>\n')
+    return (f'<div class="dl"><div class="dl-stage">\n{after}{art(lang, video) if video else ""}'
+            f'    <div class="dl-steps dl-cols">\n{steps}    </div>\n'
+            + ('    <div class="cta dl-offer"></div>\n' if offer else "")  # assets/offer.js puts the gift link after it
+            + f'    <p class="dl-any">{esc(w["any"])}</p>\n  </div></div>')
 
 
 def trademark_line(lang, is_home):
@@ -311,16 +314,37 @@ def with_trademarks(page, lang, is_home, path):
     return page.replace(tail, line + tail)
 
 
+START2 = "<!-- get2:start (built by scripts/store-buttons.py) -->"
+END2 = "<!-- get2:end -->"
+GRAD = '<span class="grad">'
+WIN_H1_RE = r'<h1 data-dl-dev="windows android" hidden>.*?</h1>'
+
+
+def put(page, a_mark, b_mark, block):
+    a, b = page.index(a_mark), page.index(b_mark) + len(b_mark)
+    return page[:a] + a_mark + "\n  " + block + "\n  " + b_mark + page[b:]
+
+
 def build_home(lang):
     path = page_file(lang, "index.html")
     page = open(path, encoding="utf-8").read()
-    if START in page:
-        a, b = page.index(START), page.index(END) + len(END)
-    else:  # first run: the two-button block of 9 Oct 2026
-        a = page.index('<div class="hero-get">')
-        b = page.index("<!-- featured:start -->")
-        b = len(page[:b].rstrip())
-    page = page[:a] + homepage_block(lang, page[a:b], path) + page[b:]
+    store = find(APPLE_RE, page, "the App Store button", path)
+    video = find(VIDEO_RE, page, "the video", path).groups()
+    if 'class="dl"' not in page:  # first run: the "get" area of Nov 2026 becomes the stage (7 Dec 2026)
+        a = page.index('<section class="hero wrap hero-v">')
+        b = page.index("\n  </section>", a)
+        hero = page[a:b]
+        h1 = find(r"<h1>.*?</h1>", hero, "the headline", path).group(0)
+        sub = find(r'<p class="sub">.*?</p>', hero, "the sub line", path).group(0)
+        featured = hero[hero.index("<!-- featured:start -->"):hero.index("<!-- featured:end -->") + len("<!-- featured:end -->")]
+        page = (page[:a] + f'<section class="hero wrap hero-v">\n    {h1}\n    {sub}\n    {START}\n  {END}\n\n    {featured}'
+                + page[b:])
+        f = page.index('<div class="final">')
+        old = find(r'<div class="cta">\s*<a class="btn btn-primary" data-dl-cta[^<]*</a>\s*<a [^<]*</a>\s*</div>\s*'
+                   r'<p class="cta-note" data-dl-note>[^<]*</p>', page[f:], "the closing download button", path)
+        page = page[:f + old.start()] + f"{START2}\n  {END2}" + page[f + old.end():]
+    page = put(page, START, END, stage(lang, store.group(1), store.group(2), video, offer=True))
+    page = put(page, START2, END2, stage(lang, store.group(1), store.group(2)))
     return path, with_trademarks(page, lang, True, path)
 
 
@@ -329,20 +353,25 @@ def build_download(lang):
     page = open(path, encoding="utf-8").read()
     home_page = open(page_file(lang, "index.html"), encoding="utf-8").read()
     store = find(APPLE_RE, home_page, "the App Store button", page_file(lang, "index.html"))
-    block = download_block(lang, store.group(1), store.group(2))
-    if START in page:
-        a, b = page.index(START), page.index(END) + len(END)
-        page = page[:a] + block + page[b:]
-    else:
-        hero = page.index('class="hero wrap download-hero"')
-        end = page.index("  </section>", hero)
-        page = page[:end] + "    " + block + "\n" + page[end:]
-    # The "Coming soon" pills become links through the waiting-list script.
-    if WAITLIST_JS not in page:
-        site_js = '<script src="/assets/site.js" defer></script>\n'
-        if page.count(site_js) != 1:
-            sys.exit(f"{path}: could not find the site script tag.")
-        page = page.replace(site_js, site_js + WAITLIST_JS + "\n")
+    video = find(VIDEO_RE, home_page, "the video", page_file(lang, "index.html")).groups()
+    words = CONF["copy"][lang]
+    if 'class="dl"' not in page:  # first run (7 Dec 2026): Mac-only lines are marked, the old buttons go
+        a = page.index('<section class="hero wrap download-hero">')
+        b = page.index("\n  </section>", a)
+        hero = page[a:page.index(START, a)]  # the old area is rebuilt below
+        pill = find(r'<p class="pill">.*?</p>', hero, "the pill", path).group(0)
+        h1 = find(r"<h1>.*?</h1>", hero, "the headline", path).group(0)
+        sub = find(r'<p class="sub">.*?</p>', hero, "the sub line", path).group(0)
+        notes = re.findall(r'<p class="cta-note">.*?</p>', hero, flags=re.S)
+        if len(notes) != 2:
+            sys.exit(f"{path}: expected the two Mac notes under the download button.")
+        mac = lambda html: html.replace(">", ' data-dl-dev="mac ios">', 1)
+        page = (page[:a] + '<section class="hero wrap download-hero">\n'
+                f'    {mac(pill)}\n    {mac(h1)}\n    <h1 data-dl-dev="windows android" hidden></h1>\n    {mac(sub)}\n'
+                f'    {START}\n  {END}\n    {mac(notes[0])}\n    {mac(notes[1])}' + page[b:])
+    win_h1 = f'<h1 data-dl-dev="windows android" hidden>{marked(words["win_h1"], GRAD)}</h1>'
+    page = re.sub(WIN_H1_RE, lambda _: win_h1, page, count=1, flags=re.S)
+    page = put(page, START, END, stage(lang, store.group(1), store.group(2), video, offer=True))
     return path, with_trademarks(page, lang, False, path)
 
 
@@ -355,6 +384,8 @@ def main():
             sys.exit(f"links.{platform} must start with https://")
     if any(v not in (True, False) for v in CONF["live"].values()):
         sys.exit("live.windows and live.android must be true or false.")
+    if not (live("windows") and live("android")):  # shortcut: the stage (7 Dec 2026) has no "Coming soon" state; add one if a store is ever pulled
+        sys.exit("The download stage shows both stores; switching one off needs a change in scripts/store-buttons.py.")
     stale = 0
     for lang in LANGS:
         for path, new in (build_home(lang), build_download(lang)):

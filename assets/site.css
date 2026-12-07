@@ -917,7 +917,7 @@ html { scroll-padding-top: 84px; }
   .home-shots img{scroll-snap-align:center}
 }
 /* ---------- Video-first hero: cover + play button; YouTube loads only after a press ---------- */
-.hero-v{padding-top:var(--sp-xl)}
+.hero-v{padding-top:var(--sp-3xl)}
 .hero-video{position:relative;max-width:860px;margin:0 auto var(--sp-xl);aspect-ratio:16/9;border-radius:var(--r-sheet);overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:var(--shadow-float);container-type:inline-size}
 .hero-video iframe,.hv-play,.hv-play img{position:absolute;inset:0;width:100%;height:100%;border:0}
 .hv-play{display:block;padding:0;margin:0;background:none;cursor:pointer;font:inherit;color:#fff}
@@ -933,7 +933,7 @@ html { scroll-padding-top: 84px; }
 @media (hover:hover){.hv-play:hover .hv-btn{transform:scale(1.06)}.hv-play:hover img{transform:scale(1.015)}}
 .hv-play:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .hero-v .eyebrow{margin-top:var(--sp-4xl)}
-@media (max-width:520px){.hero-v{padding-top:var(--sp-m)}.hero-video{border-radius:var(--r-card);margin-bottom:var(--sp-l)}.hv-label{font-size:12px;right:10px;top:10px;padding:5px 10px}.hv-cap{bottom:7%}}
+@media (max-width:520px){.hero-v{padding-top:var(--sp-2xl)}.hero-video{border-radius:var(--r-card);margin-bottom:var(--sp-l)}.hv-label{font-size:12px;right:10px;top:10px;padding:5px 10px}.hv-cap{bottom:7%}}
 @media (prefers-reduced-motion:reduce){.hv-play img,.hv-btn{transition:none}}
 
 /* ============================================================
@@ -1386,3 +1386,176 @@ a.get-soon[href]:hover{border-color:var(--accent);background:color-mix(in srgb,v
 @media (min-width:760px) and (max-width:1023px){.get-tile .btn{max-width:100%;white-space:normal;text-align:center}}
 @media (prefers-reduced-motion:reduce){.store-badge,a.get-soon[href]{transition:none}}
 
+
+/* ===== Download stage, look 3 (7 Dec 2026). Markup: scripts/store-buttons.py; device switch: assets/site.js ===== */
+/* ============================================================
+   Download stage (look 3: two devices on stage)
+   Everything prefixed dl- can move into site.css as it is.
+   One grid (.dl-cols) is shared by the picture and the steps,
+   so each step sits exactly under its own device.
+   ============================================================ */
+.dl{
+  --dl-comp:480px;      /* computer column */
+  --dl-side:288px;      /* phone column: fits QR + badges, and 40% longer text */
+  --dl-gap:40px;
+  --dl-ph:128px;        /* phone drawing width */
+  --dl-reach:calc(var(--dl-gap) + (var(--dl-side) - var(--dl-ph))/2); /* computer edge to phone edge */
+  --dl-dash:8px;        /* dash and gap of the connecting line */
+  --dl-ink:#9DB8FF;     /* links and number chips: AA on the dark canvas */
+}
+@media (prefers-color-scheme:light){.dl{--dl-ink:#2159E0}} /* AA on the light canvas */
+.dl-after-title{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.05;letter-spacing:-.03em;text-align:center;margin:0 0 var(--sp-m)}
+.dl-after .dl-status{text-align:center;color:var(--muted);margin:0 0 var(--sp-2xl)}
+.dl-display iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dl-offer:empty{display:none}
+
+.dl-stage{margin:0 auto}
+.dl-cols{display:grid;grid-template-columns:minmax(0,var(--dl-comp)) var(--dl-side);column-gap:var(--dl-gap);justify-content:center}
+.dl-handheld .dl-cols{grid-template-columns:var(--dl-side) minmax(0,var(--dl-comp))} /* the device in your hand comes first */
+
+/* ----- The picture: a plain laptop and a plain phone (no brand shapes) ----- */
+.dl-art{position:relative;align-items:end}
+.dl-art::before{ /* soft light behind the devices */
+  content:"";position:absolute;inset:8% 0 0;z-index:0;pointer-events:none;
+  background:radial-gradient(52% 70% at 50% 100%,color-mix(in srgb,var(--accent-2) 20%,transparent),transparent 72%);
+}
+.dl-art::after{ /* the floor both devices stand on */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--line) 14%,var(--line) 86%,transparent);
+}
+.dl-computer{position:relative;z-index:1;container-type:inline-size}
+.dl-lid{
+  margin:0 4.5cqw;aspect-ratio:16/10;padding:1.5cqw;border-radius:2.6cqw 2.6cqw .8cqw .8cqw;background:#0b0c11;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 0 0 1px #262a36,var(--shadow-float);
+}
+.dl-display{position:relative;width:100%;height:100%;border-radius:1.3cqw;overflow:hidden;background:#000}
+.dl-base{height:2.4cqw;border-radius:.5cqw .5cqw 2.2cqw 2.2cqw;background:linear-gradient(#4a5062,#262a36);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+@media (prefers-color-scheme:light){
+  .dl-base{background:linear-gradient(#f1f3f7,#c3c8d3);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(13,18,32,.1)}
+}
+.dl-phone{position:relative;z-index:1;justify-self:center;width:var(--dl-ph);container-type:inline-size}
+.dl-handheld .dl-computer{order:2}
+.dl-handset{
+  aspect-ratio:9/19;padding:4cqw;border-radius:16cqw;background:#0b0c11;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 1px #262a36,var(--shadow-float);
+}
+.dl-handset-screen{position:relative;height:100%;border-radius:12.5cqw;overflow:hidden}
+
+/* the line between them: dashes drift from the phone to the computer */
+.dl-link{position:absolute;z-index:-1;top:52%;left:calc(100% - 4.5cqw);width:calc(4.5cqw + var(--dl-reach));height:2px;overflow:hidden;border-radius:2px}
+.dl-link::before{
+  content:"";position:absolute;inset:0 calc(-2*var(--dl-dash)) 0 0;
+  background:repeating-linear-gradient(90deg,var(--accent-2) 0 var(--dl-dash),transparent var(--dl-dash) calc(2*var(--dl-dash)));
+  animation:dl-flow 1.6s linear infinite;
+}
+.dl-handheld .dl-link{left:auto;right:calc(100% - 4.5cqw)}
+.dl-handheld .dl-link::before{animation-direction:reverse}
+@keyframes dl-flow{to{transform:translateX(calc(-2*var(--dl-dash)))}}
+
+/* computer screen, Home: the video cover with its play button */
+.dl-play{position:absolute;inset:0;width:100%;height:100%;display:block;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:pointer}
+.dl-play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform var(--motion)}
+.dl-play::after{content:"";position:absolute;inset:auto 0 0;height:56%;background:linear-gradient(to top,rgba(8,9,13,.84),transparent);pointer-events:none}
+.dl-play-btn{
+  position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;width:clamp(40px,13cqw,60px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;background:var(--grad);box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform var(--motion-micro);
+}
+.dl-play-btn svg{width:42%;height:42%;margin-left:6%;fill:#fff}
+.dl-cap{position:absolute;z-index:1;left:5%;right:22%;bottom:7%;display:flex;flex-direction:column;text-align:left;font-size:clamp(11px,3.3cqw,15px);font-weight:700;line-height:1.25;letter-spacing:-.01em;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.dl-cap span + span{color:#9db8ff}
+@container (max-width:340px){.dl-cap{display:none}}
+@media (hover:hover){.dl-play:hover .dl-play-btn{transform:scale(1.06)}.dl-play:hover img{transform:scale(1.015)}}
+.dl-play:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+/* computer screen, Download: the app showing its pairing code */
+.dl-desk{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(90% 70% at 85% 20%,rgba(120,110,255,.55),transparent 70%),linear-gradient(172deg,#3a3fc9,#5b46cf 30%,#a84db6 62%,#e3607c)}
+.dl-pair{width:30cqw;padding:2.6cqw;border-radius:3cqw;display:grid;gap:2cqw;justify-items:center;background:rgba(24,25,32,.94);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 3cqw 7cqw rgba(10,6,40,.5)}
+.dl-pair-head{display:flex;align-items:center;gap:1.6cqw;width:100%}
+.dl-pair-head img{width:5cqw;height:5cqw;border-radius:22%}
+.dl-pair-head i,.dl-pair > i{display:block;height:1.5cqw;border-radius:1cqw;background:#fff;width:52%}
+.dl-pair > i{width:64%;background:#3a3c46}
+.dl-code{display:block;width:100%;aspect-ratio:1;padding:9%;border-radius:10%;background:#fff}
+.dl-code svg{width:100%;height:100%;fill:#0b0d12}
+
+/* phone screen, Home: a grid of shortcut buttons */
+.dl-logo-screen{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7cqw;background:radial-gradient(90% 55% at 50% 42%,#2b2f8f 0%,#14153a 55%,#0b0c1d 100%)}
+.dl-logo-glow{position:absolute;left:50%;top:42%;width:120cqw;height:120cqw;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.55) 0%,rgba(79,140,255,.25) 35%,transparent 65%);animation:dl-glow 4.8s ease-in-out infinite}
+.dl-logo{position:relative;width:52cqw;height:52cqw;border-radius:23%;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6cqw 18cqw rgba(79,140,255,.55),0 0 30cqw rgba(124,92,255,.45)}
+.dl-logo-name{position:relative;font-weight:700;font-size:8.5cqw;letter-spacing:-.01em;color:rgba(255,255,255,.92);white-space:nowrap}
+@keyframes dl-glow{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.dl-logo-glow{animation:none}}
+
+/* phone screen, Download: the camera pointed at the code */
+.dl-cam{height:100%;display:grid;place-content:center;justify-items:center;gap:9cqw;background:radial-gradient(90% 60% at 50% 40%,#3b3f55,#15161f 74%)}
+.dl-cam-frame{
+  --c:var(--accent);position:relative;width:70cqw;aspect-ratio:1;padding:11cqw;
+  background:
+    linear-gradient(var(--c),var(--c)) 0 0/26% 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 26%,
+    linear-gradient(var(--c),var(--c)) 100% 0/26% 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 26%,
+    linear-gradient(var(--c),var(--c)) 0 100%/26% 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 26%,
+    linear-gradient(var(--c),var(--c)) 100% 100%/26% 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 26%;
+  background-repeat:no-repeat;
+}
+.dl-cam-frame::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;border-radius:2px;background:var(--accent);box-shadow:0 0 10px 1px var(--accent);animation:dl-scan 2.4s ease-in-out infinite alternate}
+@keyframes dl-scan{from{transform:translateY(-26cqw)}to{transform:translateY(26cqw)}}
+.dl-cam > i{display:block;width:44cqw;height:3.6cqw;border-radius:9px;background:rgba(255,255,255,.85)}
+
+/* ----- The steps: one under each device ----- */
+.dl-steps{margin-top:var(--sp-xl);grid-template-rows:auto auto;row-gap:var(--sp-l)}
+.dl-step{display:grid;grid-row:span 2;grid-template-rows:subgrid;justify-items:center;min-width:0;text-align:center} /* titles share a row, controls share a row */
+.dl-step-title{align-self:end;font-size:17px;font-weight:650;line-height:24px;letter-spacing:-.01em;text-wrap:balance}
+.dl-num,.dl-todo li::before{
+  width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;line-height:1;color:var(--dl-ink);background:color-mix(in srgb,var(--dl-ink) 12%,transparent);
+}
+.dl-num{display:inline-grid;margin-inline-end:var(--sp-s);vertical-align:top} /* inside the title, so a title that wraps keeps its number */
+.dl-step-body{display:flex;flex-direction:column;align-items:center;gap:var(--sp-m);width:100%;min-width:0}
+.dl-step-body:only-child{grid-row:1/-1}
+.dl-after .dl-step{display:flex;flex-direction:column;align-items:center;gap:var(--sp-l)} /* Download page: the list and the phone block both start at the top */
+
+.dl-btn{min-height:56px;padding:12px 28px;border-radius:var(--r-card);font-size:17px;line-height:1.2;max-width:100%;white-space:normal;text-align:center}
+.dl-btn span{text-wrap:balance} /* the icon sits inside the label, so a label that wraps keeps its icon */
+.dl-btn svg{display:inline-block;width:20px;height:20px;margin-inline-end:10px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dl-btn-wide{width:100%;max-width:400px}
+.dl-meta,.dl-alt,.dl-note{color:var(--muted);text-wrap:balance}
+.dl-meta{font-size:13px;line-height:1.5}
+.dl-alt{font-size:14px;line-height:1.5}
+.dl-note{font-size:14px;line-height:1.55;max-width:44ch;text-wrap:pretty}
+.dl-note b{color:var(--text);font-weight:600;white-space:nowrap}
+.dl-meta a,.dl-alt a,.dl-note a{color:var(--dl-ink);font-weight:600;text-underline-offset:3px}
+.dl-alt a{display:inline-flex;align-items:center;gap:4px;padding:2px 0}
+.dl-alt a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* QR beside the two store badges: 96 = 40 + 16 + 40, so both sides are the same height */
+.dl-get{display:flex;align-items:center;justify-content:center;gap:var(--sp-l)}
+.dl-qr{flex:none;padding:4px;border-radius:var(--r-control);background:#fff;box-shadow:0 0 0 1px var(--line)}
+.dl-qr img{width:88px;height:88px}
+.dl-badges{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-l)}
+.dl-caption{color:var(--muted);font-size:13px;line-height:1.5;max-width:30ch;text-wrap:balance}
+
+/* Download page: what to do next */
+.dl-status::before{content:"";display:inline-block;vertical-align:middle;margin:-2px 12px 0 4px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent);animation:dl-pulse 1.6s ease-in-out infinite alternate}
+@keyframes dl-pulse{to{opacity:.45}}
+.dl-todo{list-style:none;width:100%;max-width:400px;counter-reset:dl;text-align:start}
+.dl-todo li{counter-increment:dl;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:var(--sp-m);padding:var(--sp-m) 0;border-top:1px solid var(--line)}
+.dl-todo li:first-child{border-top:0;padding-top:0}
+.dl-todo li::before{content:counter(dl)}
+.dl-todo b{display:block;color:var(--text);font-size:15.5px;font-weight:650;line-height:1.5;letter-spacing:-.01em}
+.dl-todo span{display:block;color:var(--muted);font-size:14px;line-height:1.5;text-wrap:pretty}
+
+.dl-any{margin-top:var(--sp-2xl);color:var(--muted);font-size:14px;text-align:center;text-wrap:balance}
+
+/* ----- Narrow screens: the picture stays side by side, the steps stack ----- */
+@media (max-width:720px){
+  .dl{--dl-gap:16px;--dl-ph:100%;--dl-reach:var(--dl-gap);--dl-dash:4px}
+  .dl-btn{padding:12px 16px;font-size:16px}
+  .dl-btn svg{margin-inline-end:8px}
+  .dl-art{grid-template-columns:minmax(0,1fr) 20%}
+  /* phones: one big phone screen with the glowing logo instead of the two-device picture (Sebastian, 7 Dec) */
+  .dl-handheld .dl-art{grid-template-columns:minmax(0,1fr)}
+  .dl-handheld .dl-computer,.dl-handheld .dl-link{display:none}
+  .dl-handheld .dl-phone{width:44%;max-width:190px}
+  .dl-steps,.dl-handheld .dl-steps{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:var(--sp-xl)}
+  .dl-step{display:flex;flex-direction:column;align-items:center;gap:var(--sp-l)}
+  .dl-any{margin-top:var(--sp-xl)}
+}

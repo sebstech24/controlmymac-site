@@ -11,7 +11,6 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const settings = JSON.parse(readFileSync(path.join(root, "scripts", "store-buttons.json"), "utf8"));
 const langs = Object.keys(settings.copy);
 const page = (lang, name) => readFileSync(path.join(root, lang === "en" ? "" : lang, name), "utf8");
-const live = (platform) => settings.links[platform].startsWith("https://");
 
 test("the settings cover all 25 languages with the same words", () => {
   assert.equal(langs.length, 25);
@@ -29,7 +28,7 @@ test("every page is in step with the settings", () => {
   execFileSync("python3", [path.join(root, "scripts", "store-buttons.py"), "--check"], { stdio: "pipe" });
 });
 
-test("each page shows every app in two groups, live stores only as badges, with store tracking", () => {
+test("each page has the download stage with every device's steps, store tracking and the Mac file as the default", () => {
   for (const lang of langs) {
     for (const name of ["index.html", "download.html"]) {
       const html = page(lang, name);
@@ -37,25 +36,23 @@ test("each page shows every app in two groups, live stores only as badges, with 
       assert.doesNotMatch(html, /PASTE_THE_|preview-only|toolbox\.marketingtools\.apple\.com|play\.google\.com\/intl/, `${lang}/${name}`);
       const area = html.slice(html.indexOf("<!-- get:start"), html.indexOf("<!-- get:end -->"));
       const words = settings.copy[lang];
-      assert.ok(area.includes(words.phone_head) && area.includes(words.computer_head), `${lang}/${name} lacks the two groups`);
-      assert.ok(area.includes("data-get-qr hidden") && area.includes("/assets/qr-app.svg"), `${lang}/${name} lacks the QR code`);
-      // Every App Store link in the area carries the campaign token, every Play link its referrer.
+      for (const dev of ["ios", "android", "mac", "windows", "mac windows"]) {
+        assert.ok(area.includes(`class="dl-step" data-dev="${dev}"`), `${lang}/${name} lacks the ${dev} steps`);
+      }
+      // Without JavaScript the page is the Mac's: its steps are the only ones not hidden.
+      assert.match(area, /data-dev="mac" data-view="home">[\s\S]*?data-dl-file href="\/download\.dmg"/, `${lang}/${name}: Mac download`);
+      assert.doesNotMatch(area, /data-dev="(?:ios|android|windows)"(?: data-view="home")?>/, `${lang}/${name}: another device shown by default`);
+      assert.ok(area.includes(words.mac_step) && area.includes("/assets/qr-app.svg") && area.includes("data-yt="), `${lang}/${name}`);
       for (const href of area.match(/https:\/\/apps\.apple\.com\/[^"]*/g)) {
         assert.match(href, new RegExp(`\\?pt=${settings.tracking.apple_pt}&amp;ct=website&amp;mt=8$`), `${lang}/${name}`);
       }
-      assert.equal(/play\.google\.com/.test(area), live("android"), `${lang}/${name}: Google Play badge vs live.android`);
-      assert.equal(/apps\.microsoft\.com/.test(area), live("windows"), `${lang}/${name}: Microsoft badge vs live.windows`);
-      if (live("android")) {
-        assert.match(area, /details\?id=com\.controlmymac\.controller&amp;referrer=utm_source%3Dcontrolmymac\.com%26utm_medium%3Dwebsite/);
-        assert.ok(["png", "svg"].some((ext) => existsSync(path.join(root, "assets", "badges", "google-play", `${lang}.${ext}`))),
-          `Google's official badge for ${lang} is missing`);
-      }
-      if (live("windows")) { assert.match(area, /9P7H2FKL3JH3\?cid=website/); }
-      if (name === "index.html") {
-        assert.match(area, /data-main="mac">[\s\S]*data-dl-cta href="\/download"/, `${lang}: the Mac download must stay the default main button`);
-        assert.match(area, /data-main="ios" hidden/, `${lang}: no App Store main button`);
-      }
+      assert.match(area, /details\?id=com\.controlmymac\.controller&amp;referrer=utm_source%3Dcontrolmymac\.com%26utm_medium%3Dwebsite/);
+      assert.ok(["png", "svg"].some((ext) => existsSync(path.join(root, "assets", "badges", "google-play", `${lang}.${ext}`))),
+        `Google's official badge for ${lang} is missing`);
+      assert.match(area, /9P7H2FKL3JH3\?cid=website/);
+      assert.match(area, /data-dl-file href="https:\/\/get\.microsoft\.com\/installer\/download\/9P7H2FKL3JH3"/);
     }
+    assert.ok(page(lang, "index.html").includes("<!-- get2:start"), `${lang}: the closing download steps are missing`);
   }
 });
 

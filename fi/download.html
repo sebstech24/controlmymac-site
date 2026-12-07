@@ -82,50 +82,108 @@
 
 <main id="main">
   <section class="hero wrap download-hero">
-    <p class="pill">Ilmainen Mac-apusovellus</p>
-    <h1>Lataa Control My Mac <span class="grad">Macille</span>.</h1>
-    <p class="sub">Asenna valikkorivin apusovellus, avaa se ja skannaa QR-koodi iPhone- tai iPad-sovelluksesta. Mac-sovellus on ilmainen, ja sitä tarvitaan parin muodostamiseen.</p>
-    <div class="cta download-actions">
-      <a class="btn btn-primary" data-dl-cta href="/download.dmg">Lataa nyt</a>
-      <a class="btn btn-quiet" href="https://github.com/sebstech24/controlmymac-site/releases">Katso GitHubissa</a>
-    </div>
-    <p class="cta-note">macOS 14+ · Apple Silicon · Intel-tuki <a href="https://github.com/sebstech24/controlmymac-site/releases/download/v1.2.3/ControlMyMac-1.2.3.dmg">versioon 1.2.3</a> asti · Ei tiliä</p>
-    <p class="cta-note">Allekirjoitettu Apple Developer ID -tunnuksella ja Applen notarisoima, joten macOS avaa sen normaalisti.</p>
-    <p class="sub" style="margin-top:1.5rem">Hanki sitten iPhone- tai iPad-sovellus, joka on <strong>nyt <a href="https://apps.apple.com/app/id6781458180">App Storessa</a></strong>. Se on kaukosäädin, ja tämä ilmainen Mac-sovellus on vastaanotin, jonka kanssa se muodostaa parin.</p>
+    <p class="pill" data-dl-dev="mac ios">Ilmainen Mac-apusovellus</p>
+    <h1 data-dl-dev="mac ios">Lataa Control My Mac <span class="grad">Macille</span>.</h1>
+    <h1 data-dl-dev="windows android" hidden>Lataa Control My PC <span class="grad">Windowsille</span>.</h1>
+    <p class="sub" data-dl-dev="mac ios">Asenna valikkorivin apusovellus, avaa se ja skannaa QR-koodi iPhone- tai iPad-sovelluksesta. Mac-sovellus on ilmainen, ja sitä tarvitaan parin muodostamiseen.</p>
     <!-- get:start (built by scripts/store-buttons.py; change scripts/store-buttons.json, not this block) -->
-    <div class="get get-other">
-    <div class="get-groups">
-      <div class="get-group">
-        <p class="get-head">Puhelimessa</p>
-        <div class="get-row">
-          <div class="get-tile">
-            <p class="get-cap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7.5V5.5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h5.5"/><rect x="13" y="10" width="8" height="10.5" rx="1.8"/></svg><span>iPhone ja iPad</span></p>
-            <a class="store-badge" href="https://apps.apple.com/app/id6781458180?pt=129029065&amp;ct=website&amp;mt=8" aria-label="Lataa Control My Mac App Storesta"><img src="/assets/badges/app-store/fi.svg" alt="" width="157" height="44"></a>
+  <div class="dl"><div class="dl-stage">
+    <h2 class="dl-after-title" data-view="download" hidden>Melkein valmista.</h2>
+    <p class="dl-status" data-view="download" data-dev="mac" role="status" hidden>Mac-sovellus latautuu. Enää kolme lyhyttä vaihetta.</p>
+    <p class="dl-status" data-view="download" data-dev="windows" role="status" hidden>Control My PC latautuu. Enää kolme lyhyttä vaihetta.</p>
+    <div class="dl-art dl-cols">
+      <div class="dl-computer">
+        <div class="dl-lid"><div class="dl-display" data-yt="0ZhFXXnu_Vo">
+          <button class="dl-play" type="button" data-view="home" aria-label="Toista Control My Mac -video (1 minuutti, äänellä)">
+            <img src="/assets/video-cover.webp" srcset="/assets/video-cover-800.webp 800w, /assets/video-cover.webp 1280w" sizes="(max-width: 720px) 70vw, 440px" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+            <span class="dl-cap" aria-hidden="true"><span>Elokuvailta, kuvat, diat.</span><span>Omalta paikaltasi.</span></span>
+            <span class="dl-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+          <div class="dl-desk" data-view="download" aria-hidden="true" hidden>
+            <div class="dl-pair"><span class="dl-pair-head"><img src="/assets/control-my-mac-icon.png" alt="" width="180" height="180"><i></i></span><span class="dl-code"><svg viewBox="0 0 11 11"><path fill-rule="evenodd" d="M0 0h3v3H0zM1 1v1h1V1zM8 0h3v3H8zM9 1v1h1V1zM0 8h3v3H0zM1 9v1h1V9zM4 0h1v1H4zM6 1h1v1H6zM4 2h1v2H4zM0 4h2v1H0zM5 4h2v1H5zM9 4h2v1H9zM2 6h1v1H2zM4 6h2v1H4zM7 6h1v2H7zM9 7h2v1H9zM4 8h1v2H4zM6 9h2v1H6zM9 9h1v2H9zM5 10h1v1H5z"/></svg></span><i></i></div>
           </div>
-          <div class="get-tile">
-            <p class="get-cap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 5.8h.01"/></svg><span>Android<small>Control My PC</small></span></p>
-            <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.controlmymac.controller&amp;referrer=utm_source%3Dcontrolmymac.com%26utm_medium%3Dwebsite%26utm_campaign%3Ddownload" aria-label="Lataa Control My PC Google Playsta"><img src="/assets/badges/google-play/fi.png" alt="" width="169.2" height="65.5" style="width:169.2px;height:65.5px;margin:-10.7px -10.7px"></a>
-          </div>
+        </div></div>
+        <div class="dl-base"></div>
+        <span class="dl-link" aria-hidden="true"></span>
+      </div>
+      <div class="dl-phone" aria-hidden="true">
+        <div class="dl-handset"><div class="dl-handset-screen">
+          <div class="dl-logo-screen" data-view="home" data-dev="mac windows ios"><span class="dl-logo-glow"></span><img class="dl-logo" src="/assets/icon-512.png" alt="" width="512" height="512"><span class="dl-logo-name">Control My Mac</span></div>
+          <div class="dl-logo-screen" data-view="home" data-dev="android" hidden><span class="dl-logo-glow"></span><img class="dl-logo" src="/assets/control-my-pc-icon-512.png" alt="" width="512" height="512" loading="lazy"><span class="dl-logo-name">Control My PC</span></div>
+          <div class="dl-cam" data-view="download" hidden><div class="dl-cam-frame"><span class="dl-code"><svg viewBox="0 0 11 11"><path fill-rule="evenodd" d="M0 0h3v3H0zM1 1v1h1V1zM8 0h3v3H8zM9 1v1h1V1zM0 8h3v3H0zM1 9v1h1V9zM4 0h1v1H4zM6 1h1v1H6zM4 2h1v2H4zM0 4h2v1H0zM5 4h2v1H5zM9 4h2v1H9zM2 6h1v1H2zM4 6h2v1H4zM7 6h1v2H7zM9 7h2v1H9zM4 8h1v2H4zM6 9h2v1H6zM9 9h1v2H9zM5 10h1v1H5z"/></svg></span></div><i></i></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="dl-steps dl-cols">
+      <div class="dl-step" data-dev="ios" hidden>
+        <div class="dl-step-body">
+          <a class="store-badge" href="https://apps.apple.com/app/id6781458180?pt=129029065&amp;ct=website&amp;mt=8" aria-label="Lataa Control My Mac App Storesta"><img src="/assets/badges/app-store/fi.svg" alt="" width="200" height="56"></a>
         </div>
       </div>
-      <div class="get-group">
-        <p class="get-head">Tietokoneessa</p>
-        <div class="get-row">
-          <div class="get-tile">
-            <p class="get-cap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg><span>Windows<small>Control My PC</small></span></p>
-            <a class="store-badge store-badge-ms" href="https://apps.microsoft.com/detail/9P7H2FKL3JH3?cid=website" aria-label="Lataa Control My PC Microsoft Storesta"><img src="/assets/badges/microsoft-store/fi.svg" alt="" height="44" style="height:44px"></a>
-          <p class="cta-note"><a href="https://get.microsoft.com/installer/download/9P7H2FKL3JH3">Lataa Windowsille</a> · Windows 10+</p>
-          </div>
+      <div class="dl-step" data-dev="android" hidden>
+        <div class="dl-step-body">
+          <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.controlmymac.controller&amp;referrer=utm_source%3Dcontrolmymac.com%26utm_medium%3Dwebsite%26utm_campaign%3Ddownload" aria-label="Lataa Control My PC Google Playsta"><img src="/assets/badges/google-play/fi.png" alt="" width="215.3" height="83.3" style="width:215.3px;height:83.3px;margin:-13.7px -13.7px"></a>
+          <p class="dl-caption">Google Playssa sovelluksen nimi on Control My PC.</p>
         </div>
       </div>
-      <p class="pair-note">Tarvitset molemmat: sovelluksen puhelimeesi ja ilmaisen sovelluksen tietokoneellesi.</p>
+      <div class="dl-step" data-dev="mac" data-view="home">
+        <h2 class="dl-step-title"><span class="dl-num">1</span>Asenna ilmainen Mac-sovellus</h2>
+        <div class="dl-step-body">
+          <a class="btn btn-primary dl-btn" data-dl-file href="/download.dmg"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Lataa Macille</span></a>
+          <p class="dl-meta">macOS 14+ · Ilmainen · Ei tiliä</p>
+          <p class="dl-alt">Windows-PC? <a href="https://get.microsoft.com/installer/download/9P7H2FKL3JH3">Lataa Control My PC<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></a></p>
+        </div>
+      </div>
+      <div class="dl-step" data-dev="windows" data-view="home" hidden>
+        <h2 class="dl-step-title"><span class="dl-num">1</span>Asenna ilmainen Windows-sovellus</h2>
+        <div class="dl-step-body">
+          <a class="btn btn-primary dl-btn" data-dl-file href="https://get.microsoft.com/installer/download/9P7H2FKL3JH3"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Lataa Windowsille</span></a>
+          <p class="dl-meta">Windows 10+ · myös <a href="https://apps.microsoft.com/detail/9P7H2FKL3JH3?cid=website">Microsoft Storessa</a><br>Windowsissa sovelluksen nimi on Control My PC.</p>
+          <p class="dl-alt">Käytätkö Macia? <a href="/download.dmg">Lataa Macille</a></p>
+        </div>
+      </div>
+      <div class="dl-step" data-dev="mac" data-view="download" hidden>
+        <div class="dl-step-body">
+          <ol class="dl-todo"><li><div><b>Avaa ladattu tiedosto</b><span>Vedä Control My Mac Ohjelmat-kansioon.</span></div></li><li><div><b>Salli kerran</b><span>Macisi kysyy, kun avaat sen ensimmäisen kerran.</span></div></li><li><div><b>Skannaa näkyviin tuleva koodi</b><span>Osoita puhelimella koodia, niin yhteys on valmis.</span></div></li></ol>
+          <p class="dl-alt">Eikö lataus alkanut? <a href="/download.dmg">Lataa uudelleen</a></p>
+        </div>
+      </div>
+      <div class="dl-step" data-dev="windows" data-view="download" hidden>
+        <div class="dl-step-body">
+          <ol class="dl-todo"><li><div><b>Avaa ladattu tiedosto</b><span>Se asentaa Control My PC:n puolestasi.</span></div></li><li><div><b>Salli kerran</b><span>Windows kysyy, kun avaat sen ensimmäisen kerran.</span></div></li><li><div><b>Skannaa näkyviin tuleva koodi</b><span>Osoita puhelimella koodia, niin yhteys on valmis.</span></div></li></ol>
+          <p class="dl-alt">Eikö lataus alkanut? <a href="https://get.microsoft.com/installer/download/9P7H2FKL3JH3">Lataa uudelleen</a></p>
+        </div>
+      </div>
+      <div class="dl-step" data-dev="mac windows">
+        <h2 class="dl-step-title" data-view="home"><span class="dl-num">2</span>Hanki sovellus puhelimeesi</h2>
+        <h2 class="dl-step-title" data-view="download" hidden>Eikö puhelimessasi ole vielä sovellusta?</h2>
+        <div class="dl-step-body">
+          <div class="dl-get">
+            <span class="dl-qr"><img src="/assets/qr-app.svg" alt="QR-koodi, joka avaa puhelinsovelluksen sovelluskaupassasi" width="88" height="88"></span>
+            <div class="dl-badges"><a class="store-badge" href="https://apps.apple.com/app/id6781458180?pt=129029065&amp;ct=website&amp;mt=8" aria-label="Lataa Control My Mac App Storesta"><img src="/assets/badges/app-store/fi.svg" alt="" width="143" height="40"></a><a class="store-badge" href="https://play.google.com/store/apps/details?id=com.controlmymac.controller&amp;referrer=utm_source%3Dcontrolmymac.com%26utm_medium%3Dwebsite%26utm_campaign%3Ddownload" aria-label="Lataa Control My PC Google Playsta"><img src="/assets/badges/google-play/fi.png" alt="" width="153.8" height="59.5" style="width:153.8px;height:59.5px;margin:-9.8px -9.8px"></a></div>
+          </div>
+          <p class="dl-caption">Skannaa iPhonella, iPadilla tai Android-puhelimella</p>
+        </div>
+      </div>
+      <div class="dl-step" data-dev="ios" hidden>
+        <div class="dl-step-body">
+          <a class="btn btn-primary dl-btn dl-btn-wide" data-dl-cta href="/download"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Lähetä ilmainen sovellus Macillesi</span></a>
+          <p class="dl-note">Lähetä linkki itsellesi AirDropilla tai viestinä, tai kirjoita Macillasi <b>controlmymac.com/download</b>. Windows-PC? Sama linkki toimii sielläkin.</p>
+        </div>
+      </div>
+      <div class="dl-step" data-dev="android" hidden>
+        <div class="dl-step-body">
+          <a class="btn btn-primary dl-btn dl-btn-wide" data-dl-cta href="/download"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Lähetä ilmainen sovellus tietokoneellesi</span></a>
+          <p class="dl-note">Avaa linkki Windows-PC:llä tai Macilla. Kumpikin saa oman ilmaisen sovelluksensa. Windowsissa voit myös etsiä <b>Control My PC</b> -sovellusta Microsoft Storesta.</p>
+        </div>
+      </div>
     </div>
-    <div class="get-qr" data-get-qr hidden>
-      <img src="/assets/qr-app.svg" alt="" width="112" height="112">
-      <p>Skannaa puhelimella ja lataa sovellus</p>
-    </div>
-    </div>
-    <!-- get:end -->
+    <div class="cta dl-offer"></div>
+    <p class="dl-any">Mikä tahansa puhelin toimii minkä tahansa tietokoneen kanssa.</p>
+  </div></div>
+  <!-- get:end -->
+    <p class="cta-note" data-dl-dev="mac ios">macOS 14+ · Apple Silicon · Intel-tuki <a href="https://github.com/sebstech24/controlmymac-site/releases/download/v1.2.3/ControlMyMac-1.2.3.dmg">versioon 1.2.3</a> asti · Ei tiliä</p>
+    <p class="cta-note" data-dl-dev="mac ios">Allekirjoitettu Apple Developer ID -tunnuksella ja Applen notarisoima, joten macOS avaa sen normaalisti.</p>
   </section>
 </main>
 

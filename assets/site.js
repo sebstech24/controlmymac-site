@@ -137,10 +137,10 @@
       navigator.clipboard.writeText(DOWNLOAD_PAGE_URL).then(function () {
         if (el.getAttribute("data-dl-copied")) { return; }
         el.setAttribute("data-dl-copied", "1");
-        var label = el.textContent;
+        var label = el.innerHTML; // the stage's buttons carry an icon
         el.textContent = dlCopy[2];
         setTimeout(function () {
-          el.textContent = label;
+          el.innerHTML = label;
           el.removeAttribute("data-dl-copied");
         }, 2000);
       });
@@ -156,16 +156,18 @@
     : isMac ? "mac"
     : plat.indexOf("win") === 0 ? "windows"
     : /Mobi|Tablet/.test(ua) ? "phone" : "computer";
-  var pick = device !== "mac" && document.querySelector('[data-main="' + device + '"]');
+  // This device's own app in the download stage: the Windows download, or the Google Play badge.
+  var pick = device === "windows" ? document.querySelector('.dl [data-dev="windows"] [data-dl-file]')
+    : device === "android" ? document.querySelector('.dl [data-dev="android"] .store-badge') : null;
 
   if (device === "android" || device === "windows") {
     // Android and Windows have their own app: no "send it to your Mac". Where the page has that device's
     // store link (the download area), the Mac buttons outside the area become it, in the page's own words;
     // elsewhere the plain Mac download link stays as written.
-    var own = pick && (pick.querySelector(".cta-note a") || pick.querySelector("a"));
+    var own = pick;
     var ownLabel = own && ((own.textContent || "").trim() || own.getAttribute("aria-label"));
     for (var o = 0; own && ownLabel && o < dlCtas.length; o++) {
-      if (dlCtas[o].closest(".get")) { continue; } // the download area already shows every app
+      if (dlCtas[o].closest(".dl")) { continue; } // the download area already shows every app
       dlCtas[o].href = own.href;
       if (!dlCtas[o].hasAttribute("data-dl-label")) { dlCtas[o].textContent = ownLabel; } // the nav pill keeps "Download"
       var macNote = dlCtas[o].closest(".cta") && dlCtas[o].closest(".cta").nextElementSibling;
@@ -174,7 +176,8 @@
   } else if (!isMac && (canShare || canCopy)) {
     var mainLabel = canShare ? dlCopy[0] : dlCopy[1];
     for (var k = 0; k < dlCtas.length; k++) {
-      dlCtas[k].textContent = dlCtas[k].getAttribute("data-dl-label") || mainLabel;
+      // The download stage's send buttons keep their own words and icon.
+      if (!dlCtas[k].closest(".dl")) { dlCtas[k].textContent = dlCtas[k].getAttribute("data-dl-label") || mainLabel; }
       dlCtas[k].setAttribute("aria-live", "polite"); // announces "Link copied…"
       dlCtas[k].addEventListener("click", handoffClick);
     }
@@ -188,23 +191,39 @@
     for (var n = 0; n < dlNotes.length; n++) { dlNotes[n].textContent = noteText; }
   }
 
-  // Download area (scripts/store-buttons.py): the main button follows the visitor's device. The Mac
-  // download is the default (and the only one without JS); "[data-main=ios|android|windows]" replaces it
-  // on that device when the page has it. Computers also get the QR code that installs the phone app.
-  var mains = document.querySelectorAll("[data-main]");
-  for (var mi = 0; pick && mi < mains.length; mi++) {
-    var mainBox = mains[mi];
-    if (mainBox === pick) { mainBox.hidden = false; }
-    else if (mainBox.getAttribute("data-main") === "mac") {
-      // Keep this box: assets/offer.js puts the gift link in it, under the Mac button. Hide only the button and its note.
-      var macParts = mainBox.querySelectorAll(".cta, [data-dl-note]");
-      for (var mp = 0; mp < macParts.length; mp++) { macParts[mp].style.display = "none"; }
-      mainBox.parentNode.insertBefore(pick, mainBox);
-    } else { mainBox.hidden = true; }
+  // Download stage (look 3, scripts/store-buttons.py): every block shows the steps for this device. Without JS
+  // it is the Mac view. A click on Download starts the file and turns the block into "what's next".
+  var dlDev = device === "ios" || device === "windows" ? device : device === "android" || device === "phone" ? "android" : "mac";
+  function dlShow(root, view) {
+    var hand = dlDev === "ios" || dlDev === "android";
+    if (root.classList) {
+      root.classList.toggle("dl-handheld", hand);
+      root.classList.toggle("dl-after", view === "download");
+    }
+    var parts = root.querySelectorAll("[data-dev],[data-view],[data-dl-dev]");
+    for (var di = 0; di < parts.length; di++) {
+      var d = parts[di].getAttribute("data-dev") || parts[di].getAttribute("data-dl-dev");
+      var v = parts[di].getAttribute("data-view");
+      if (root === document && parts[di].closest(".dl")) { continue; } // the blocks do their own
+      parts[di].hidden = !!((d && d.split(" ").indexOf(dlDev) < 0) || (v && v !== view));
+    }
   }
-  if (device === "mac" || device === "windows" || device === "computer") {
-    var qrs = document.querySelectorAll("[data-get-qr]");
-    for (var q = 0; q < qrs.length; q++) { qrs[q].hidden = false; }
+  if (device === "android" && (canShare || canCopy)) {
+    for (var ac = 0; ac < dlCtas.length; ac++) {
+      if (dlCtas[ac].closest(".dl")) { dlCtas[ac].addEventListener("click", handoffClick); }
+    }
+  }
+  dlShow(document, "home");
+  var stages = document.querySelectorAll(".dl");
+  for (var si = 0; si < stages.length; si++) {
+    (function (stage) {
+      dlShow(stage, "home");
+      stage.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("[data-dl-file]")) {
+          setTimeout(function () { dlShow(stage, "download"); }, 0); // the link itself starts the download
+        }
+      });
+    })(stages[si]);
   }
 
   // On the selector page, offer a quiet way back to the stored choice.
@@ -435,10 +454,10 @@
 
 /* Homepage video: the YouTube player loads only after a press on the cover. */
 (function () {
-  var boxes = document.querySelectorAll(".hero-video[data-yt]");
+  var boxes = document.querySelectorAll(".hero-video[data-yt], .dl-display[data-yt]");
   for (var i = 0; i < boxes.length; i++) {
     (function (box) {
-      var btn = box.querySelector(".hv-play");
+      var btn = box.querySelector(".hv-play, .dl-play");
       if (!btn) { return; }
       btn.addEventListener("click", function () {
         var lang = (document.documentElement.lang || "en").toLowerCase();
@@ -450,7 +469,8 @@
         frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
         frame.allowFullscreen = true;
         frame.referrerPolicy = "strict-origin-when-cross-origin";
-        box.replaceChildren(frame);
+        frame.setAttribute("data-view", "home"); // the download stage swaps it for the pairing screen
+        btn.replaceWith(frame);
       });
     })(boxes[i]);
   }
