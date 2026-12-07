@@ -19,6 +19,16 @@
       "permanent": false
     },
     {
+      "source": "/get-iphone",
+      "destination": "/app",
+      "permanent": false
+    },
+    {
+      "source": "/:lang/get-iphone",
+      "destination": "/app",
+      "permanent": false
+    },
+    {
       "source": "/smartwake",
       "destination": "https://velvetalarm.com/support",
       "permanent": true
