@@ -267,8 +267,8 @@ FAQ = [  # (question, answer html)
      f'For longer review access, email <a href="mailto:{EMAIL}">{EMAIL}</a>.'),
     ("Is it accessible?",
      "It is built for people with limited hand or arm use: one finger for everything, large targets, two-hand shortcuts "
-     "as one tap, and support for the largest text sizes. Screen reader, switch and voice control support have not been "
-     "tested on a device yet, so the app does not claim them."),
+     "as one tap. Most text follows the system text size; some labels on the main screen do not scale yet. Screen reader, "
+     "switch and voice control support have not been tested on a device yet, so the app does not claim them."),
     ("Which languages does it speak?",
      f"{len(LANGUAGES)}: {LANG_LIST}. The website is in the same {len(LANGUAGES)} languages."),
     ("Does it work with Windows or Android?",
@@ -413,7 +413,8 @@ def json_ld():
     app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Control My Mac",
            "operatingSystem": "iOS 18+, iPadOS 18+, macOS 14+", "applicationCategory": "UtilitiesApplication",
            "description": ONE_SENTENCE, "datePublished": "2026-06-30", "inLanguage": [
-               "en", "de", "fr", "it", "es", "pt-BR", "nl", "pl", "tr", "ru", "uk", "sl", "ja", "ko", "zh-Hans", "zh-Hant"],
+               "en", "de", "fr", "it", "es", "pt-BR", "nl", "pl", "tr", "ru", "uk", "sl", "ja", "ko", "zh-Hans", "zh-Hant",
+               "cs", "da", "el", "fi", "hu", "nb", "ro", "sk", "sv"],
            "url": SITE + "/", "image": img + "control-my-mac-grid-three-iphones.png",
            "screenshot": [img + s + ".png" for s, *_ in IMAGES_TALL[:4]],
            "installUrl": APP_STORE, "downloadUrl": SITE + "/download",
